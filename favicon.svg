@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="2ThetaLab">
+  <rect width="64" height="64" fill="#F7F4EC"/>
+  <circle cx="32" cy="33" r="18.5" fill="none" stroke="#16181D" stroke-width="2.6"/>
+  <ellipse cx="32" cy="33" rx="8.6" ry="18.5" fill="none" stroke="#16181D" stroke-width="2.6"/>
+  <path d="M23.4 33h17.2" fill="none" stroke="#16181D" stroke-width="2.6"/>
+  <circle cx="47.5" cy="17.5" r="3.8" fill="#C24124"/>
+</svg>

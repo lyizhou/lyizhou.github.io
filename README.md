@@ -17,10 +17,11 @@ with `localStorage` persistence and `?lang=en|zh` URL overrides.
 index.html          Single-page site
 styles.css          Editorial grid, palette, responsive rules
 app.js              EN/zh dictionaries, language toggle, repo filters, copy email
+studio/             Commercial video landing page (HTML, CSS, JS, local media)
 favicon.svg         2ThetaLab geometric mark
 og-card.png         Social card, 1200×630
 robots.txt          Crawler policy + sitemap pointer
-sitemap.xml         Single canonical URL
+sitemap.xml         Canonical URLs for the homepage and /studio/
 scripts/build_og.py Generates og-card.png with headless Chrome
 scripts/verify.py   Quality gates + verification screenshots
 ```
@@ -30,6 +31,7 @@ scripts/verify.py   Quality gates + verification screenshots
 ```sh
 python3 -m http.server 8000
 # http://localhost:8000/
+# http://localhost:8000/studio/
 # http://localhost:8000/?lang=zh
 ```
 
@@ -46,6 +48,9 @@ parity, and every external link. Renders screenshots into `.verify/`
 - `.verify/desktop-en-1440.png`
 - `.verify/desktop-zh-1440.png`
 - `.verify/mobile-en-390.png`
+- `.verify/studio-en-1440.png`
+- `.verify/studio-zh-1440.png`
+- `.verify/studio-mobile-en-390.png`
 
 Use `python3 scripts/verify.py --no-screenshots` for the static checks only.
 

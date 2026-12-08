@@ -33,6 +33,13 @@ REQUIRED_FILES = [
     "og-card.png",
     "robots.txt",
     "sitemap.xml",
+    "studio/index.html",
+    "studio/styles.css",
+    "studio/app.js",
+    "studio/assets/noir-presso-15s.mp4",
+    "studio/assets/noir-presso-poster.jpg",
+    "studio/assets/shot1.jpg",
+    "studio/assets/shot2.jpg",
 ]
 
 FORBIDDEN_HOSTS = [
@@ -141,6 +148,24 @@ def dict_keys(block: str) -> set[str]:
     return set(re.findall(r'"([A-Za-z0-9_.\-]+)"\s*:', block))
 
 
+def local_target(ref: str, base: Path) -> Path | None:
+    clean = ref.split("#", 1)[0].split("?", 1)[0].strip()
+    if not clean:
+        return None
+    target = (ROOT / clean.lstrip("/")) if clean.startswith("/") else (base / clean)
+    if target.is_dir():
+        target = target / "index.html"
+    return target
+
+
+def local_refs(html: str) -> list[str]:
+    return [
+        ref
+        for ref in re.findall(r'(?:href|src)="([^"]+)"', html)
+        if not ref.startswith(("#", "http://", "https://", "mailto:", "data:", "tel:"))
+    ]
+
+
 def check_static(checks: Checks) -> None:
     checks.section("Assets")
     for name in REQUIRED_FILES:
@@ -156,22 +181,26 @@ def check_static(checks: Checks) -> None:
             checks.check(False, "og-card.png is a valid PNG", str(error))
 
     index_html = (ROOT / "index.html").read_text(encoding="utf-8")
-    local_refs = re.findall(r'(?:href|src)="([^"]+)"', index_html)
-    missing_refs = [
-        ref
-        for ref in local_refs
-        if not ref.startswith(("#", "http://", "https://", "mailto:")) and not (ROOT / ref).is_file()
-    ]
-    checks.check(not missing_refs, "all local href/src references resolve", ", ".join(missing_refs))
+    studio_html = (ROOT / "studio/index.html").read_text(encoding="utf-8")
+    for page, html, base in (
+        ("index.html", index_html, ROOT),
+        ("studio/index.html", studio_html, ROOT / "studio"),
+    ):
+        missing_refs = []
+        for ref in local_refs(html):
+            target = local_target(ref, base)
+            if not target or not target.is_file():
+                missing_refs.append(ref)
+        checks.check(not missing_refs, f"all local href/src references resolve in {page}", ", ".join(missing_refs))
 
     checks.section("External dependencies")
     runtime = "\n".join(
         (ROOT / name).read_text(encoding="utf-8")
-        for name in ("index.html", "styles.css", "app.js")
+        for name in ("index.html", "styles.css", "app.js", "studio/index.html", "studio/styles.css", "studio/app.js")
     )
     found_hosts = [host for host in FORBIDDEN_HOSTS if host in runtime]
     checks.check(not found_hosts, "zero forbidden CDN scripts/fonts", ", ".join(found_hosts))
-    script_sources = re.findall(r'<script[^>]+src="([^"]+)"', index_html)
+    script_sources = re.findall(r'<script[^>]+src="([^"]+)"', index_html + studio_html)
     checks.check(
         all(not source.startswith(("http://", "https://", "//")) for source in script_sources),
         "all scripts are local",
@@ -195,16 +224,48 @@ def check_static(checks: Checks) -> None:
         "runtime-only keys (title, description, copied) are present",
     )
 
+    studio_keys = set(re.findall(r'data-i18n="([^"]+)"', studio_html))
+    studio_aria_keys = set(re.findall(r'data-i18n-aria="([^"]+)"', studio_html))
+    studio_source = (ROOT / "studio/app.js").read_text(encoding="utf-8")
+    studio_en = dict_keys(extract_object(studio_source, "en"))
+    studio_zh = dict_keys(extract_object(studio_source, "zh"))
+
+    checks.check(bool(studio_keys), f"studio/index.html declares {len(studio_keys)} data-i18n keys")
+    checks.check(
+        not sorted(studio_keys - studio_en),
+        "every studio data-i18n key exists in en",
+        ", ".join(sorted(studio_keys - studio_en)),
+    )
+    checks.check(
+        not sorted(studio_keys - studio_zh),
+        "every studio data-i18n key exists in zh",
+        ", ".join(sorted(studio_keys - studio_zh)),
+    )
+    checks.check(
+        studio_aria_keys.issubset(studio_en) and studio_aria_keys.issubset(studio_zh),
+        "every studio data-i18n-aria key exists in en/zh",
+        ", ".join(sorted(studio_aria_keys - studio_en - studio_zh)),
+    )
+    checks.check(studio_en == studio_zh, f"studio en/zh key parity ({len(studio_en)} keys)")
+
     checks.section("Links")
     collector = LinkCollector()
     collector.feed(index_html)
+    collector.feed(studio_html)
     external = [link for link in collector.links if not str(link["href"]).startswith("#")]
     bad_schemes = []
     bad_urls = []
     bad_rel = []
+    bad_local = []
     for link in external:
         href = str(link["href"]).strip()
         if href.startswith("mailto:"):
+            continue
+        if not href.startswith(("https://", "http://", "//")):
+            base = ROOT / "studio" if href.startswith(("assets/", "../")) else ROOT
+            target = local_target(href, base)
+            if not target or not target.is_file():
+                bad_local.append(href)
             continue
         if not href.startswith("https://"):
             bad_schemes.append(href)
@@ -218,6 +279,7 @@ def check_static(checks: Checks) -> None:
 
     checks.check(not bad_schemes, "all external links use https:// or mailto:", ", ".join(bad_schemes))
     checks.check(not bad_urls, "all external links match the verified URL list", ", ".join(bad_urls))
+    checks.check(not bad_local, "all in-site links resolve to files", ", ".join(bad_local))
     checks.check(not bad_rel, "all target=_blank links use rel=noopener noreferrer", ", ".join(bad_rel))
 
     present = {str(link["href"]).rstrip("/") for link in external}
@@ -227,6 +289,7 @@ def check_static(checks: Checks) -> None:
         'data-copy-email="yiouliu2333@gmail.com"' in index_html and "mailto:" in app_source,
         "copy button and mailto fallback target yiouliu2333@gmail.com",
     )
+    checks.check('href="/studio/"' in index_html, "homepage links to /studio/")
 
     checks.section("Metadata")
     checks.check(
@@ -238,12 +301,52 @@ def check_static(checks: Checks) -> None:
         "sitemap.xml points to the canonical site",
     )
     checks.check(
+        (ROOT / "sitemap.xml").read_text(encoding="utf-8").find("https://lyizhou.github.io/studio/") != -1,
+        "sitemap.xml lists /studio/",
+    )
+    checks.check(
         'property="og:image" content="https://lyizhou.github.io/og-card.png"' in index_html,
         "og:image points to the social card",
     )
     checks.check(
         'name="twitter:card" content="summary_large_image"' in index_html,
         "twitter:card is summary_large_image",
+    )
+
+    checks.section("Studio page")
+    video_tag = re.search(r"<video[^>]*>", studio_html, re.S)
+    video_markup = video_tag.group(0) if video_tag else ""
+    checks.check(
+        all(token in video_markup for token in ("controls", "playsinline", 'preload="metadata"', 'poster="assets/noir-presso-poster.jpg"')),
+        "showreel uses native HTML5 video with poster + metadata preload",
+    )
+    checks.check(
+        '<source src="assets/noir-presso-15s.mp4" type="video/mp4">' in studio_html,
+        "showreel source points to the local 15s MP4",
+    )
+    checks.check(
+        "mailto:onezhouliu@gmail.com?subject=2ThetaLab%20Studio%20Video%20Brief" in studio_html,
+        "primary CTA uses the pre-filled 2ThetaLab Studio brief mailto",
+    )
+    checks.check(
+        'href="https://x.com/2thetalab"' in studio_html and 'rel="noopener noreferrer"' in studio_html,
+        "X DM CTA points to @2thetalab with safe rel",
+    )
+    checks.check(
+        all(name in studio_html for name in ("15s Product Ad", "30s Brand / Launch Film", "DTC Monthly 4-Pack")),
+        "all three package names are present",
+    )
+    checks.check(
+        all(price in studio_html for price in ('$149', '$299', '$499')),
+        "all three USD prices are present",
+    )
+    checks.check(
+        all(shot in studio_html for shot in ("85MM MACRO", "ALPINE LIFESTYLE", "HERO VECTOR END-CARD")),
+        "all three real shot breakdowns are present",
+    )
+    checks.check(
+        "powered by Creem" in studio_html and "Invoice available" in studio_html,
+        "footer states Creem checkout status and invoice availability",
     )
 
 
@@ -271,6 +374,7 @@ class DevToolsSocket:
         self.socket.settimeout(20)
         self.buffer = b""
         self.next_id = 0
+        self.events: list[dict] = []
 
         key = base64.b64encode(os.urandom(16)).decode("ascii")
         path = parsed.path + (("?" + parsed.query) if parsed.query else "")
@@ -361,6 +465,8 @@ class DevToolsSocket:
         while True:
             message = json.loads(self._recv_message().decode("utf-8"))
             if message.get("id") != ident:
+                if "method" in message:
+                    self.events.append(message)
                 continue
             if "error" in message:
                 raise RuntimeError(f"{method}: {message['error']}")
@@ -411,6 +517,7 @@ class ChromePage:
         self.ws = DevToolsSocket(target["webSocketDebuggerUrl"])
         self.ws.command("Page.enable")
         self.ws.command("Runtime.enable")
+        self.ws.command("Log.enable")
 
     def set_viewport(self, width: int, height: int, mobile: bool) -> None:
         self.ws.command(
@@ -433,6 +540,7 @@ class ChromePage:
         return result.get("result", {}).get("value")
 
     def navigate(self, url: str) -> None:
+        self.ws.events.clear()
         self.ws.command("Page.navigate", {"url": url})
         deadline = time.time() + 8
         while time.time() < deadline:
@@ -440,6 +548,21 @@ class ChromePage:
                 break
             time.sleep(0.1)
         time.sleep(0.25)
+
+    def console_errors(self) -> list[str]:
+        errors: list[str] = []
+        for event in self.ws.events:
+            method = event.get("method")
+            params = event.get("params", {})
+            if method == "Runtime.exceptionThrown":
+                details = params.get("exceptionDetails", {})
+                exception = details.get("exception", {})
+                errors.append(str(exception.get("description") or details.get("text") or "uncaught exception"))
+            elif method == "Log.entryAdded":
+                entry = params.get("entry", {})
+                if entry.get("level") == "error":
+                    errors.append(str(entry.get("text") or entry.get("url") or "console error"))
+        return errors
 
     def screenshot(self, output: Path) -> None:
         result = self.ws.command(
@@ -472,7 +595,68 @@ def check_runtime(checks: Checks, page: ChromePage, base_url: str) -> None:
     checks.check(state["lang"] == "zh-CN", "?lang=zh sets <html lang> to zh-CN", str(state["lang"]))
     checks.check("工具与产品" in state["text"], "?lang=zh renders Chinese section copy")
     checks.check("4 档三厂多 Agent 模型路由表" in state["text"], "?lang=zh renders Chinese writing titles")
+    checks.check("2ThetaLab Studio — 商业视频" in state["text"], "?lang=zh renders the Studio tool card")
     checks.check(state["state"] == "zh", "?lang=zh sets the document language state", str(state["state"]))
+    runtime_errors = page.console_errors()
+    checks.check(not runtime_errors, "homepage renders without console errors", " | ".join(runtime_errors))
+
+
+def check_studio_runtime(checks: Checks, page: ChromePage, base_url: str) -> None:
+    checks.section("Studio runtime")
+    page.set_viewport(1440, 900, False)
+    page.navigate(base_url + "studio/index.html?lang=en")
+    raw = page.evaluate(
+        "JSON.stringify({"
+        " title: document.title,"
+        " text: document.body.innerText,"
+        " lang: document.documentElement.lang,"
+        " video: (function(){var v=document.querySelector('video');"
+        "   return v ? {src: v.currentSrc, poster: v.getAttribute('poster'), error: v.error ? v.error.code : null,"
+        "     readyState: v.readyState, controls: v.controls, preload: v.preload,"
+        "     duration: isFinite(v.duration) ? v.duration : 0} : null;})()"
+        "})"
+    )
+    state = json.loads(str(raw))
+    checks.check("2ThetaLab Studio" in state["title"], "studio page title is set", state["title"])
+    checks.check("24h AI Commercial" in state["text"], "studio hero renders in English")
+    checks.check("$149" in state["text"] and "$299" in state["text"] and "$499" in state["text"], "studio pricing renders")
+    checks.check(state["video"] is not None, "studio showreel video element exists")
+    if state["video"]:
+        video = state["video"]
+        checks.check(str(video["src"]).endswith("studio/assets/noir-presso-15s.mp4"), "video loads the local MP4", str(video["src"]))
+        checks.check(video["poster"] == "assets/noir-presso-poster.jpg", "video poster is the local frame", str(video["poster"]))
+        checks.check(video["error"] is None, "video element reports no media error", str(video["error"]))
+        checks.check(video["controls"] is True and video["preload"] == "metadata", "video exposes controls with metadata preload")
+        checks.check(video["readyState"] >= 1, "video metadata is ready", str(video["readyState"]))
+
+        deadline = time.time() + 5
+        duration = video["duration"]
+        while duration < 14 and time.time() < deadline:
+            time.sleep(0.2)
+            duration = float(
+                page.evaluate(
+                    "(function(){var v=document.querySelector('video');"
+                    "return v && isFinite(v.duration) ? v.duration : 0;})()"
+                )
+                or 0
+            )
+        checks.check(duration >= 14, f"video duration is ~15s (found {duration:.1f}s)")
+
+    errors = page.console_errors()
+    checks.check(not errors, "studio renders without console errors", " | ".join(errors))
+
+    page.navigate(base_url + "studio/index.html?lang=zh")
+    raw = page.evaluate(
+        "JSON.stringify({lang: document.documentElement.lang,"
+        " state: document.documentElement.getAttribute('data-lang'),"
+        " title: document.title, text: document.body.innerText})"
+    )
+    state = json.loads(str(raw))
+    checks.check(state["lang"] == "zh-CN" and state["state"] == "zh", "studio ?lang=zh sets the Chinese state")
+    checks.check("透明美元报价" in state["text"], "studio ?lang=zh renders Chinese pricing copy")
+    checks.check("24 小时 AI 商业广告与发布片" in state["text"], "studio ?lang=zh renders the Chinese hero")
+    errors = page.console_errors()
+    checks.check(not errors, "studio Chinese mode renders without console errors", " | ".join(errors))
 
 
 def take_screenshots(checks: Checks, page: ChromePage, base_url: str) -> None:
@@ -482,6 +666,9 @@ def take_screenshots(checks: Checks, page: ChromePage, base_url: str) -> None:
         ("desktop-en-1440.png", 1440, 900, "index.html?lang=en", False),
         ("desktop-zh-1440.png", 1440, 900, "index.html?lang=zh", False),
         ("mobile-en-390.png", 390, 844, "index.html?lang=en", True),
+        ("studio-en-1440.png", 1440, 900, "studio/index.html?lang=en", False),
+        ("studio-zh-1440.png", 1440, 900, "studio/index.html?lang=zh", False),
+        ("studio-mobile-en-390.png", 390, 844, "studio/index.html?lang=en", True),
     ]
     for filename, width, height, path, mobile in shots:
         output = VERIFY_DIR / filename
@@ -528,6 +715,7 @@ def main() -> int:
                     page = ChromePage(profile)
                     try:
                         check_runtime(checks, page, base_url)
+                        check_studio_runtime(checks, page, base_url)
                         take_screenshots(checks, page, base_url)
                     finally:
                         page.close()
@@ -543,7 +731,14 @@ def main() -> int:
         return 1
     print(f"PASS — {passed}/{checks.total} checks passed")
     if not args.no_screenshots:
-        for name in ("desktop-en-1440.png", "desktop-zh-1440.png", "mobile-en-390.png"):
+        for name in (
+            "desktop-en-1440.png",
+            "desktop-zh-1440.png",
+            "mobile-en-390.png",
+            "studio-en-1440.png",
+            "studio-zh-1440.png",
+            "studio-mobile-en-390.png",
+        ):
             print(f"  {VERIFY_DIR / name}")
     return 0
 

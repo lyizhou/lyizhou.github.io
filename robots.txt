@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lyizhou.github.io/sitemap.xml
+Sitemap: https://2thetalab.com/sitemap.xml

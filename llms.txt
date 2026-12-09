@@ -1,0 +1,100 @@
+# 2θ Lab (2ThetaLab)
+
+> Independent lab building a Personal Agent OS in public with plain text, Git, CLI, and role-scoped specialized agents. The work is documented as a layered architecture and a public build series, with six shipped tools as evidence from real workloads.
+
+Canonical site: https://2thetalab.com/
+Language: English (default) and Simplified Chinese (`?lang=zh`)
+Primary topics: Personal Agent OS, AI Agent Workflow, Plain Text PKM, Git-based memory, CLI automation, role-scoped agents, engineering QA, shipped artifacts.
+
+## Identity
+
+- Brand: 2θ Lab (2ThetaLab)
+- System: Personal Agent OS
+- Stack: Plain Text · Git · CLI
+- X: https://x.com/2thetalab
+- GitHub: https://github.com/lyizhou
+- Studio: https://2thetalab.com/studio/
+
+## Personal Agent OS — Five-Layer Architecture
+
+1. L1 — Plain-Text Memory Layer (纯文本记忆底座)
+   Status: EP.01 Live
+   Markdown files, daily notes, and Git history form a durable, portable memory substrate.
+   https://x.com/2thetalab/status/2130606508924944390
+
+2. L2 — High-Noise Input & Signal Bus (高噪输入过滤总线)
+   Status: EP.02 Next
+   Filters noisy inputs into durable signals before they reach an agent.
+
+3. L3 — Role-Based Agent Orchestration (岗位化 Agent 调度)
+   Status: Drafting
+   Role-scoped specialized agents with explicit contracts, not one generalist prompt.
+
+4. L4 — Engineering QA & DOE Experiments (工程质检与 DOE 实验)
+   Status: Drafting
+   Quality gates and design-of-experiments loops for agent behavior and output.
+
+5. L5 — Production Workloads & Shipped Artifacts (真实负载与独立产物)
+   Status: 6 Tools
+   Real workloads that graduate into independent, shipped artifacts.
+
+Architecture map: https://2thetalab.com/#architecture
+
+## Ep.01 and Writing
+
+- Ep.01 — Obsidian Is Dead, Long Live Plain Text / 《Obsidian 已死，纯文本永生》
+  Pinned series entry. Why a plain-text, Git-backed memory layer is the foundation of a Personal Agent OS.
+  https://x.com/2thetalab/status/2130606508924944390
+- 4-Tier Multi-Vendor AI Agent Model Routing Matrix
+  https://x.com/2thetalab/status/2129796093793964083
+- Orca + T3 Code Two-Layer Agent Architecture Upgrade
+  https://x.com/2thetalab/status/2129629400434171941
+- Engineering and research notes (source repository)
+  https://github.com/lyizhou/blog
+
+Writing index: https://2thetalab.com/#writing
+
+## Shipped Tools and Artifacts (6)
+
+1. Academic Paper & PDF → Markdown API — dual-column ArXiv, DOI and PubMed extraction with tables, RAG-ready chunks, and Crossref-verified BibTeX; available as an API or MCP server.
+   https://apify.com/lyizhou/apify-academic-pdf-markdown
+
+2. Shopify Store Intelligence API — browserless catalog, variant stock, price diffs, and app-stack detection for public stores.
+   https://apify.com/lyizhou/shopify-store-intelligence
+
+3. Bilibili Scraper API — browserless search, video metadata, comments, danmaku, subtitles, and creator profiles.
+   https://apify.com/lyizhou/apify-bilibili-scraper
+
+4. ShopPulse — Chrome MV3 extension for Shopify storefront inspection, CSV export, and price or restock alerts.
+   https://2thetalab.com/shoppulse/
+
+5. BuyWise — minimalist pre-purchase comparison and buying-decision tool.
+   https://2thetalab.com/buywise/
+
+6. 2ThetaLab Studio — commercial product films and launch videos in 24–48 hours, from $149.
+   https://2thetalab.com/studio/
+
+Artifacts index: https://2thetalab.com/#artifacts
+
+## Open Source (5 public repositories)
+
+- lyizhou/blog — personal engineering and research blog built with Astro. Original.
+  https://github.com/lyizhou/blog
+- lyizhou/shoppulse — product, pricing, and compliance site for the ShopPulse extension. Original.
+  https://github.com/lyizhou/shoppulse
+- lyizhou/buywise — landing page and assets for the BuyWise comparison tool. Original.
+  https://github.com/lyizhou/buywise
+- lyizhou/rules — curated AI coding agent rules and operating guidelines. Original.
+  https://github.com/lyizhou/rules
+- lyizhou/openusage — fork of openusage.ai, an open-source tracker for AI and SaaS subscription usage. Fork.
+  https://github.com/lyizhou/openusage
+
+Open-source index: https://2thetalab.com/#open-source
+
+## Collaboration
+
+Open to PAO architecture conversations, custom agent workflows, data APIs, MCP servers, custom data pipelines, and tool collaborations.
+
+- Contact index: https://2thetalab.com/#contact
+- X: https://x.com/2thetalab
+- GitHub: https://github.com/lyizhou

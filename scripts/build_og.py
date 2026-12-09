@@ -23,30 +23,43 @@ CARD_HTML = """<!DOCTYPE html>
   html, body { margin: 0; padding: 0; width: 1200px; height: 630px; }
   body {
     background: #F7F4EC;
-    color: #16181D;
+    color: #191C1A;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
     position: relative;
   }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(25, 28, 26, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(25, 28, 26, 0.045) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: 24px 24px;
+  }
   .frame {
     position: absolute;
-    inset: 30px;
-    border: 1px solid #E2DACB;
+    inset: 26px;
+    border: 1px solid #DED6C7;
   }
-  .vrule {
+  .corner {
     position: absolute;
-    top: 30px;
-    bottom: 30px;
-    left: 792px;
-    width: 1px;
-    background: #E2DACB;
+    width: 9px;
+    height: 9px;
+    border: 1px solid #C24124;
+  }
+  .corner-a { left: 18px; top: 18px; }
+  .corner-b { right: 18px; bottom: 18px; }
+  .mono, .top-meta, .eyebrow, .tags, .panel-label, .row-status, .footer-meta, .domain {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    text-transform: uppercase;
   }
   .top {
     position: absolute;
-    top: 58px;
-    left: 64px;
-    right: 64px;
+    top: 48px;
+    left: 62px;
+    right: 62px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -55,33 +68,29 @@ CARD_HTML = """<!DOCTYPE html>
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
   .brand svg { width: 36px; height: 36px; }
-  .top-meta, .footer-meta, .domain, .eyebrow, .tags {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    text-transform: uppercase;
-  }
   .top-meta {
-    font-size: 11px;
-    letter-spacing: 0.13em;
-    color: #7A808B;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #6E7470;
   }
   .main {
     position: absolute;
-    left: 64px;
-    top: 186px;
-    width: 690px;
+    left: 62px;
+    top: 150px;
+    width: 650px;
   }
   .eyebrow {
     display: flex;
     align-items: center;
-    gap: 11px;
-    margin: 0 0 22px;
+    gap: 10px;
+    margin: 0 0 16px;
     color: #C24124;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.14em;
   }
   .eyebrow i {
@@ -93,122 +102,169 @@ CARD_HTML = """<!DOCTYPE html>
   h1 {
     margin: 0;
     font-family: "Iowan Old Style", "New York", Georgia, "Songti SC", serif;
-    font-size: 78px;
+    font-size: 92px;
     font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
   }
   .role {
-    margin: 26px 0 0;
-    color: #545B66;
-    font-size: 23px;
-    line-height: 1.45;
-    letter-spacing: -0.01em;
+    max-width: 610px;
+    margin: 22px 0 0;
+    color: #4E5550;
+    font-size: 19px;
+    line-height: 1.46;
+    letter-spacing: -0.005em;
   }
   .tags {
     display: flex;
-    gap: 8px;
-    margin-top: 30px;
-    font-size: 10px;
-    letter-spacing: 0.09em;
-    color: #545B66;
+    gap: 7px;
+    margin-top: 22px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: #4E5550;
   }
   .tags span {
-    padding: 6px 9px;
-    border: 1px solid #E2DACB;
-    background: #FFFFFF;
+    padding: 6px 8px;
+    border: 1px solid #DED6C7;
+    background: #FFFDF7;
   }
-  .footer {
+  .panel {
     position: absolute;
-    left: 64px;
-    right: 64px;
-    bottom: 58px;
-    padding-top: 16px;
-    border-top: 1px solid #16181D;
+    left: 770px;
+    top: 142px;
+    width: 366px;
+    border-top: 1px solid #191C1A;
+  }
+  .panel-label {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    margin: 0;
+    padding: 10px 0 14px;
+    color: #6E7470;
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+  .layer-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 0;
+    border-top: 1px solid #DED6C7;
+  }
+  .layer-id {
+    color: #6E7470;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+  .layer-name {
+    font-family: "Iowan Old Style", "New York", Georgia, "Songti SC", serif;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .row-status {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    color: #6E7470;
+    white-space: nowrap;
+  }
+  .row-status.live {
+    padding: 4px 6px;
+    border: 1px solid rgba(194, 65, 36, 0.35);
+    color: #C24124;
+  }
+  .row-status.tools {
+    padding: 4px 6px;
+    border: 1px solid rgba(194, 65, 36, 0.35);
+    color: #C24124;
+  }
+  .footer {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 42px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px solid #191C1A;
   }
   .domain {
-    font-size: 17px;
+    font-size: 18px;
     letter-spacing: 0.03em;
-    color: #16181D;
+    color: #191C1A;
+    text-transform: none;
   }
   .footer-meta {
-    font-size: 10px;
-    letter-spacing: 0.13em;
-    color: #7A808B;
-  }
-  .mark-large {
-    position: absolute;
-    left: 858px;
-    top: 148px;
-    width: 286px;
-    height: 286px;
-  }
-  .mark-caption {
-    position: absolute;
-    left: 864px;
-    top: 466px;
-    width: 274px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    text-transform: uppercase;
     font-size: 9px;
-    letter-spacing: 0.14em;
-    color: #7A808B;
-    display: flex;
-    justify-content: space-between;
+    letter-spacing: 0.13em;
+    color: #6E7470;
   }
-  .corner {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border: 1px solid #C24124;
-  }
-  .corner-a { left: 22px; top: 22px; }
-  .corner-b { right: 22px; bottom: 22px; }
 </style>
 </head>
 <body>
+  <div class="grid"></div>
   <div class="frame"></div>
-  <div class="vrule"></div>
   <i class="corner corner-a"></i>
   <i class="corner corner-b"></i>
 
   <header class="top">
     <div class="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="9.25" fill="none" stroke="#16181D" stroke-width="1.6"/>
-        <ellipse cx="16" cy="16" rx="4.4" ry="9.25" fill="none" stroke="#16181D" stroke-width="1.6"/>
-        <path d="M11.6 16h8.8" fill="none" stroke="#16181D" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="9.25" fill="none" stroke="#191C1A" stroke-width="1.6"/>
+        <ellipse cx="16" cy="16" rx="4.4" ry="9.25" fill="none" stroke="#191C1A" stroke-width="1.6"/>
+        <path d="M11.6 16h8.8" fill="none" stroke="#191C1A" stroke-width="1.6"/>
         <circle cx="24.5" cy="7.5" r="1.9" fill="#C24124"/>
       </svg>
-      <span>2ThetaLab</span>
+      <span>2θ Lab</span>
     </div>
-    <div class="top-meta">Independent Builder / 2026</div>
+    <div class="top-meta">2ThetaLab / Public Build</div>
   </header>
 
   <main class="main">
-    <p class="eyebrow"><i></i>2THETALAB · YIOU</p>
-    <h1>2ThetaLab · Yiou</h1>
-    <p class="role">AI Agent Builder · Data APIs · Open Source</p>
+    <p class="eyebrow"><i></i>2THETALAB · PERSONAL AGENT OS</p>
+    <h1>Personal<br>Agent OS</h1>
+    <p class="role">A personal AI operating system built from plain text, Git, CLI, and role-scoped specialized agents.</p>
     <div class="tags">
-      <span>APIs</span><span>MCP</span><span>MICRO-SAAS</span><span>OPEN SOURCE</span>
+      <span>PLAIN TEXT</span><span>GIT</span><span>CLI</span><span>ROLE-SCOPED AGENTS</span>
     </div>
   </main>
 
-  <svg class="mark-large" viewBox="0 0 200 200" aria-hidden="true">
-    <circle cx="100" cy="100" r="76" fill="none" stroke="#16181D" stroke-width="2.2"/>
-    <ellipse cx="100" cy="100" rx="35" ry="76" fill="none" stroke="#16181D" stroke-width="2.2"/>
-    <path d="M65 100h70" fill="none" stroke="#16181D" stroke-width="2.2"/>
-    <circle cx="158" cy="42" r="10" fill="#C24124"/>
-  </svg>
-  <div class="mark-caption"><span>02 / THETA</span><span>EST. 2026</span></div>
+  <aside class="panel">
+    <p class="panel-label"><span>System Map</span><span>05 Layers</span></p>
+    <div class="layer-row">
+      <span class="layer-id">L1</span>
+      <span class="layer-name">Plain-Text Memory</span>
+      <span class="row-status live">EP.01 Live</span>
+    </div>
+    <div class="layer-row">
+      <span class="layer-id">L2</span>
+      <span class="layer-name">Signal Bus</span>
+      <span class="row-status">EP.02 Next</span>
+    </div>
+    <div class="layer-row">
+      <span class="layer-id">L3</span>
+      <span class="layer-name">Agent Orchestration</span>
+      <span class="row-status">Drafting</span>
+    </div>
+    <div class="layer-row">
+      <span class="layer-id">L4</span>
+      <span class="layer-name">Engineering QA</span>
+      <span class="row-status">Drafting</span>
+    </div>
+    <div class="layer-row">
+      <span class="layer-id">L5</span>
+      <span class="layer-name">Shipped Artifacts</span>
+      <span class="row-status tools">6 Tools</span>
+    </div>
+  </aside>
 
   <footer class="footer">
-    <span class="domain">lyizhou.github.io</span>
-    <span class="footer-meta">Tools / Open Source / Writing</span>
+    <span class="domain">2thetalab.com</span>
+    <span class="footer-meta">Plain Text / Git / CLI</span>
   </footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   2ThetaLab · Yiou
+   2θ Lab · 2ThetaLab
    Warm-paper Swiss editorial grid. No frameworks, no external assets.
    ========================================================================== */
 
@@ -8,7 +8,7 @@
   --surface: #FFFFFF;
   --surface-2: #F1ECE1;
   --rule: #E2DACB;
-  --ink: #16181D;
+  --ink: #191C1A;
   --slate: #545B66;
   --muted: #7A808B;
   --accent: #C24124;
@@ -422,6 +422,130 @@ button {
   color: var(--slate);
   font-size: 9.5px;
   text-align: right;
+}
+
+.section-lede {
+  max-width: 64ch;
+  margin: -8px 0 24px;
+  color: var(--slate);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   Architecture map
+   -------------------------------------------------------------------------- */
+
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+
+.layer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 30px);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+
+.layer-card:nth-child(-n + 3) {
+  grid-column: span 2;
+}
+
+.layer-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+a.layer-card:hover {
+  background: var(--surface);
+}
+
+.layer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: clamp(34px, 4vw, 54px);
+}
+
+.layer-id {
+  color: var(--slate);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.layer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.layer-status--live {
+  border-color: rgba(194, 65, 36, 0.32);
+  background: rgba(194, 65, 36, 0.06);
+  color: var(--accent);
+}
+
+.layer-status--next {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.layer-status--draft {
+  color: var(--slate);
+}
+
+.layer-status--tools {
+  border-color: rgba(194, 65, 36, 0.32);
+  color: var(--accent);
+}
+
+.layer-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2vw, 27px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.layer-desc {
+  margin: 0 0 20px;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.layer-meter {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin-top: auto;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.layer-meter::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--fill, 1) * 20%);
+  background: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
@@ -929,6 +1053,19 @@ button {
   font-size: 9px;
 }
 
+.writing-pin {
+  align-self: flex-start;
+  padding: 2px 5px;
+  border: 1px solid rgba(194, 65, 36, 0.3);
+  color: var(--accent);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.writing-row.is-pinned {
+  background: rgba(194, 65, 36, 0.035);
+}
+
 .writing-title {
   display: block;
   margin-bottom: 4px;
@@ -979,6 +1116,14 @@ button {
   font-size: clamp(22px, 2.6vw, 32px);
   line-height: 1.32;
   letter-spacing: -0.015em;
+}
+
+.contact-detail {
+  max-width: 48ch;
+  margin: 18px 0 0;
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .contact-right {
@@ -1138,6 +1283,14 @@ html[data-lang="zh"] .contact-note {
 }
 
 @media (max-width: 900px) {
+  .architecture-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layer-card:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
   .featured {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1249,6 +1402,10 @@ html[data-lang="zh"] .contact-note {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .layer-top {
+    margin-bottom: 28px;
+  }
+
   .section-head {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 16px;
@@ -1306,6 +1463,10 @@ html[data-lang="zh"] .contact-note {
     flex-direction: row;
     gap: 10px;
     align-items: baseline;
+  }
+
+  .writing-pin {
+    align-self: baseline;
   }
 
   .writing-body {

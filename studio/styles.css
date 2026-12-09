@@ -616,9 +616,14 @@ button {
 
 .price-head-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 10px;
+}
+
+.price-head-top .price-kicker {
+  margin-bottom: 0;
 }
 
 .price-kicker {
@@ -644,9 +649,7 @@ button {
 }
 
 .badge-popular {
-  position: absolute;
-  top: clamp(22px, 2.6vw, 32px);
-  right: clamp(22px, 2.6vw, 32px);
+  position: static;
   margin: 0;
   background: var(--accent);
   border-color: var(--accent);
@@ -766,6 +769,116 @@ button {
   font-size: 8.5px;
   letter-spacing: 0.1em;
   text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Velocity comparison
+   -------------------------------------------------------------------------- */
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--rule);
+  background: var(--rule);
+}
+
+.compare-card {
+  padding: clamp(22px, 2.6vw, 32px);
+  background: var(--paper);
+}
+
+.compare-card--new {
+  background: var(--surface);
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.compare-kicker {
+  margin: 0 0 10px;
+  color: var(--slate);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+}
+
+.compare-card--new .compare-kicker {
+  color: var(--accent);
+}
+
+.compare-name {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 31px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.compare-lede {
+  min-height: 3.2em;
+  margin: 0 0 20px;
+  color: var(--slate);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.compare-list {
+  margin: 0;
+  padding: 0;
+}
+
+.compare-item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.compare-item dt {
+  margin: 0;
+  color: var(--slate);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.compare-item dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.compare-card--old .compare-item dd {
+  color: var(--slate);
+}
+
+.compare-takeaway {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+  padding: clamp(24px, 3.4vw, 40px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.compare-quote {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.compare-foot {
+  margin: 0;
+  color: rgba(247, 244, 236, 0.64);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
 }
 
 /* --------------------------------------------------------------------------
@@ -954,6 +1067,8 @@ html[data-lang="zh"] .hero-sub,
 html[data-lang="zh"] .shot-desc,
 html[data-lang="zh"] .price-desc,
 html[data-lang="zh"] .price-list li,
+html[data-lang="zh"] .compare-lede,
+html[data-lang="zh"] .compare-item dd,
 html[data-lang="zh"] .step-desc,
 html[data-lang="zh"] .book-desc,
 html[data-lang="zh"] .showreel-caption {
@@ -963,6 +1078,8 @@ html[data-lang="zh"] .showreel-caption {
 html[data-lang="zh"] .section-title,
 html[data-lang="zh"] .shot-title,
 html[data-lang="zh"] .price-name,
+html[data-lang="zh"] .compare-name,
+html[data-lang="zh"] .compare-quote,
 html[data-lang="zh"] .step-title,
 html[data-lang="zh"] .book-title {
   letter-spacing: 0;
@@ -1013,6 +1130,18 @@ html[data-lang="zh"] .step-title {
 
   .price-card--featured {
     box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compare-card--new {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .compare-lede {
+    min-height: 0;
   }
 
   .steps {
@@ -1133,6 +1262,16 @@ html[data-lang="zh"] .step-title {
 
   .pricing-foot {
     text-align: left;
+  }
+
+  .compare-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 10px 0;
+  }
+
+  .compare-quote {
+    max-width: none;
   }
 
   .book {

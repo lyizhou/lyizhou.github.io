@@ -518,7 +518,7 @@ def check_static(checks: Checks) -> None:
     checks.check('<source src="assets/noir-presso-15s.mp4" type="video/mp4">' in studio_html, "showreel points at the local 15s MP4")
     checks.check("https://2thetalab.com/studio/assets/noir-presso-poster.jpg" in studio_html, "studio social image uses the new domain")
     checks.check("https://2thetalab.com/studio/" in studio_html, "studio JSON-LD uses the new domain")
-    checks.check(all(token in studio_html for token in ('$149', '$299', '$499')), "all three studio packages remain")
+    checks.check(all(token in studio_html for token in ('$299', '$1,490', '$2,990')), "all three studio retainer tiers remain")
 
 
 def free_port() -> int:
@@ -891,8 +891,8 @@ def check_studio_runtime(checks: Checks, page: ChromePage, base_url: str) -> Non
     )
     state = json.loads(str(raw))
     checks.check("2ThetaLab Studio" in state["title"], "studio title is set", state["title"])
-    checks.check("24h AI Commercial" in state["text"], "studio hero renders in English")
-    checks.check("$149" in state["text"] and "$299" in state["text"] and "$499" in state["text"], "studio pricing renders")
+    checks.check("Weekly ad hooks." in state["text"], "studio hero renders in English")
+    checks.check("$299" in state["text"] and "$1,490" in state["text"] and "$2,990" in state["text"], "studio pricing renders")
     checks.check(state["imagesOk"], "all studio images are loaded")
     checks.check(state["video"] is not None, "studio showreel video element exists")
     if state["video"]:
@@ -922,8 +922,8 @@ def check_studio_runtime(checks: Checks, page: ChromePage, base_url: str) -> Non
     page.navigate(base_url + "studio/?lang=zh")
     state = page_state(page)
     checks.check(state["lang"] == "zh-CN" and state["state"] == "zh", "studio ?lang=zh sets the Chinese state")
-    checks.check("透明美元报价" in state["text"], "studio Chinese pricing copy renders")
-    checks.check("24 小时 AI 商业广告与发布片" in state["text"], "studio Chinese hero renders")
+    checks.check("三档产品化创意方案" in state["text"], "studio Chinese pricing copy renders")
+    checks.check("每周新创意，告别 $10k 棚拍。" in state["text"], "studio Chinese hero renders")
     checks.check(state["scrollWidth"] <= state["innerWidth"] + 1, f"desktop studio has no horizontal overflow ({state['scrollWidth']} <= {state['innerWidth']})")
     console_errors, page_errors = page.error_report()
     checks.check(not console_errors and not page_errors, "studio Chinese mode console.error = 0 and pageerror = 0", " | ".join(console_errors + page_errors))

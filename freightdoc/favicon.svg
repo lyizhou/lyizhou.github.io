@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FreightDoc Guard">
+  <rect width="64" height="64" fill="#111416"/>
+  <path d="M18 16h30v9H28v6h16v9H28v14H18z" fill="#f4f2ec"/>
+  <rect x="45" y="45" width="9" height="9" fill="#b32d24"/>
+</svg>

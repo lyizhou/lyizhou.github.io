@@ -1,0 +1,730 @@
+{
+  "generated_from": "freightdoc-guard/app/engine.py",
+  "engine_version": "0.1.0",
+  "bundles": [
+    {
+      "id": "ship1_electronics_la",
+      "title": "Shenzhen Electronics to Port of Los Angeles",
+      "lane": "Yantian, CN  ->  Los Angeles, US",
+      "date": "04 SEP 2026",
+      "date_iso": "2026-09-04",
+      "narrative": "Electronics exporter with a last-minute BOL reissue. Five cross-document defects survived the forwarder's manual check.",
+      "synthetic": true,
+      "documents": [
+        {
+          "id": "bol",
+          "label": "Bill of Lading",
+          "file": "ship1_electronics_la_bol.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "SZLA-2409-1174",
+              "bbox": [
+                0.04839,
+                0.07697,
+                0.08468,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "YANTIAN, CN",
+              "bbox": [
+                0.05726,
+                0.27081,
+                0.06613,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "LOS ANGELES, US",
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.09113,
+                0.00969
+              ]
+            },
+            "container_no": {
+              "raw": "CSNU 482913-7",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8507.60",
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ]
+            },
+            "carton_count": {
+              "raw": "120 CARTONS",
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "2,480.00 KGS",
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.07581,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "2,180.00 KGS",
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.07581,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB YANTIAN",
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.06855,
+                0.00855
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 104,220.00",
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.08468,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "ci",
+          "label": "Commercial Invoice",
+          "file": "ship1_electronics_la_ci.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "SZLA-2409-1174",
+              "bbox": [
+                0.37581,
+                0.07697,
+                0.08468,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "PACIFIC RIM TRADING LC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.1371,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "YANTIAN, CN",
+              "bbox": [
+                0.05726,
+                0.2309,
+                0.06613,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "LOS ANGELES, US",
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.09113,
+                0.00969
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB YANTIAN",
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.06855,
+                0.00855
+              ]
+            },
+            "container_no": {
+              "raw": "CSNU 482913-7",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8507.80",
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 104,220.00",
+              "bbox": [
+                0.84597,
+                0.52109,
+                0.09435,
+                0.00912
+              ]
+            },
+            "carton_count": {
+              "raw": "120",
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "2,480.00",
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05081,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "2,180.00",
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05081,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "pl",
+          "label": "Packing List",
+          "file": "ship1_electronics_la_pl.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "SZLA-2409-1174",
+              "bbox": [
+                0.37581,
+                0.07697,
+                0.08468,
+                0.00798
+              ]
+            },
+            "container_no": {
+              "raw": "CSNU 482913-1",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "YANTIAN, CN",
+              "bbox": [
+                0.05726,
+                0.21608,
+                0.06371,
+                0.00912
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "LOS ANGELES, US",
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.0871,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB YANTIAN",
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06613,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8507.60",
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ]
+            },
+            "carton_count": {
+              "raw": "118 CARTONS",
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "2,180.00 KGS",
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05403,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "2,840.00 KGS",
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05403,
+                0.00798
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 104,220.00",
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.08065,
+                0.00855
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ship2_autoparts_rotterdam",
+      "title": "Ningbo Auto Parts to Port of Rotterdam",
+      "lane": "Ningbo, CN  ->  Rotterdam, NL",
+      "date": "12 NOV 2026",
+      "date_iso": "2026-11-12",
+      "narrative": "Auto-parts exporter facing an EU broker with a re-routed discharge port. Value, weight and incoterms disagree across the set.",
+      "synthetic": true,
+      "documents": [
+        {
+          "id": "bol",
+          "label": "Bill of Lading",
+          "file": "ship2_autoparts_rotterdam_bol.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "NBRT-2602-8841",
+              "bbox": [
+                0.04758,
+                0.07697,
+                0.08548,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "NINGBO, CN",
+              "bbox": [
+                0.05806,
+                0.27081,
+                0.0621,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "ROTTERDAM, NL",
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.08306,
+                0.00969
+              ]
+            },
+            "container_no": {
+              "raw": "TGHU 772104-2",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8708.29",
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ]
+            },
+            "carton_count": {
+              "raw": "240 CARTONS",
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "19,860.00 KGS",
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.08226,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "18,420.00 KGS",
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.08226,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "CIF ROTTERDAM",
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.08387,
+                0.00855
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 84,500.00",
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.07903,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "ci",
+          "label": "Commercial Invoice",
+          "file": "ship2_autoparts_rotterdam_ci.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "NBRT-2602-8841",
+              "bbox": [
+                0.375,
+                0.07697,
+                0.08548,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "NINGBO, CN",
+              "bbox": [
+                0.05806,
+                0.2309,
+                0.0621,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "ROTTERDAM, NL",
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.08306,
+                0.00969
+              ]
+            },
+            "incoterms": {
+              "raw": "CIF ROTTERDAM",
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.08387,
+                0.00855
+              ]
+            },
+            "container_no": {
+              "raw": "TGHU 772104-2",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8708.29",
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 94,500.00",
+              "bbox": [
+                0.85242,
+                0.52109,
+                0.0879,
+                0.00912
+              ]
+            },
+            "carton_count": {
+              "raw": "240",
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "19,860.00",
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05645,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "18,420.00",
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05645,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "pl",
+          "label": "Packing List",
+          "file": "ship2_autoparts_rotterdam_pl.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "NBRT-2602-8841",
+              "bbox": [
+                0.375,
+                0.07697,
+                0.08548,
+                0.00798
+              ]
+            },
+            "container_no": {
+              "raw": "TGHU 772014-2",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "NINGBO, CN",
+              "bbox": [
+                0.05806,
+                0.21608,
+                0.05968,
+                0.00912
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "HAMBURG, DE",
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.07016,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB NINGBO",
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06371,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8708.29",
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ]
+            },
+            "carton_count": {
+              "raw": "240 CARTONS",
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "18,240.00 KGS",
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05806,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "19,860.00 KGS",
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05806,
+                0.00798
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 84,500.00",
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.07581,
+                0.00855
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

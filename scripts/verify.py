@@ -46,9 +46,36 @@ REQUIRED_FILES = [
     "studio/assets/noir-presso-poster.jpg",
     "studio/assets/shot1.jpg",
     "studio/assets/shot2.jpg",
+    "freightdoc/index.html",
+    "freightdoc/styles.css",
+    "freightdoc/app.js",
+    "freightdoc/favicon.svg",
+    "freightdoc/data/bundles.json",
+    "freightdoc/data/audits.json",
+    "freightdoc/data/gpsr.json",
+    "freightdoc/samples/ship1_electronics_la_bol.png",
+    "freightdoc/samples/ship1_electronics_la_ci.png",
+    "freightdoc/samples/ship1_electronics_la_pl.png",
+    "freightdoc/samples/ship2_autoparts_rotterdam_bol.png",
+    "freightdoc/samples/ship2_autoparts_rotterdam_ci.png",
+    "freightdoc/samples/ship2_autoparts_rotterdam_pl.png",
 ]
 
 FORBIDDEN_HOSTS = ["fonts.googleapis.com", "unpkg.com", "cdn.jsdelivr.net"]
+
+FREIGHTDOC_SAMPLES = [
+    "ship1_electronics_la_bol.png",
+    "ship1_electronics_la_ci.png",
+    "ship1_electronics_la_pl.png",
+    "ship2_autoparts_rotterdam_bol.png",
+    "ship2_autoparts_rotterdam_ci.png",
+    "ship2_autoparts_rotterdam_pl.png",
+]
+
+FREIGHTDOC_FORBIDDEN_TERMS = re.compile(
+    r"\b(?:xops|jarvis|crypto|opentrading|polymarket|inbox|compute|earn|content|ops)\b",
+    re.IGNORECASE,
+)
 
 VERIFIED_URLS = {
     "https://x.com/2thetalab",
@@ -394,8 +421,12 @@ def check_static(checks: Checks) -> None:
         checks.check(False, "sitemap.xml parses as XML", str(error))
     if sitemap_ok:
         checks.check(True, "sitemap.xml parses as XML")
-        checks.check(locs == {"https://2thetalab.com/", "https://2thetalab.com/studio/"}, "sitemap lists homepage and /studio/", ", ".join(sorted(locs)))
-        checks.check(lastmods == {"2026-12-09"}, "sitemap lastmod is 2026-12-09", ", ".join(sorted(lastmods)))
+        checks.check(
+            locs == {"https://2thetalab.com/", "https://2thetalab.com/studio/", "https://2thetalab.com/freightdoc/"},
+            "sitemap lists homepage, /studio/ and /freightdoc/",
+            ", ".join(sorted(locs)),
+        )
+        checks.check(lastmods == {"2026-12-09", "2026-12-10"}, "sitemap lastmod covers existing pages and /freightdoc/", ", ".join(sorted(lastmods)))
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     checks.check("Allow: /" in robots and "Sitemap: https://2thetalab.com/sitemap.xml" in robots, "robots.txt allows the site and points at the new sitemap")
@@ -411,11 +442,13 @@ def check_static(checks: Checks) -> None:
         "ShopPulse",
         "BuyWise",
         "2ThetaLab Studio",
+        "FreightDoc Guard",
+        "https://2thetalab.com/freightdoc/",
         "Open Source (5 public repositories)",
         EP01,
     ]
     missing_llms = [token for token in llms_required if token not in llms]
-    checks.check(not missing_llms, "llms.txt indexes the brand, five layers, Ep.01, six tools, studio, and repos", ", ".join(missing_llms))
+    checks.check(not missing_llms, "llms.txt indexes the brand, five layers, Ep.01, six tools, studio, FreightDoc demo, and repos", ", ".join(missing_llms))
 
     checks.section("Bilingual dictionary")
     html_keys = set(re.findall(r'data-i18n="([^"]+)"', index_html))
@@ -519,6 +552,127 @@ def check_static(checks: Checks) -> None:
     checks.check("https://2thetalab.com/studio/assets/noir-presso-poster.jpg" in studio_html, "studio social image uses the new domain")
     checks.check("https://2thetalab.com/studio/" in studio_html, "studio JSON-LD uses the new domain")
     checks.check(all(token in studio_html for token in ('$299', '$1,490', '$2,990')), "all three studio retainer tiers remain")
+    check_freightdoc_static(checks)
+
+
+def check_freightdoc_static(checks: Checks) -> None:
+    demo = ROOT / "freightdoc"
+    index_html = (demo / "index.html").read_text(encoding="utf-8")
+    styles = (demo / "styles.css").read_text(encoding="utf-8")
+    app_source = (demo / "app.js").read_text(encoding="utf-8")
+    bundles_payload = json.loads((demo / "data/bundles.json").read_text(encoding="utf-8"))
+    audits_payload = json.loads((demo / "data/audits.json").read_text(encoding="utf-8"))
+    gpsr_payload = json.loads((demo / "data/gpsr.json").read_text(encoding="utf-8"))
+
+    checks.section("FreightDoc demo · static")
+    checks.check(
+        '<link rel="canonical" href="https://2thetalab.com/freightdoc/">' in index_html,
+        "freightdoc canonical points at 2thetalab.com/freightdoc/",
+    )
+    checks.check(
+        'href="https://2thetalab.com/"' in index_html and "Back to 2ThetaLab" in index_html,
+        "freightdoc links back to the 2ThetaLab homepage",
+    )
+    title = re.search(r"<title>(.*?)</title>", index_html, re.S)
+    description = meta_content(index_html, "name", "description")
+    checks.check(title is not None and "FreightDoc Guard" in title.group(1), "freightdoc title names FreightDoc Guard")
+    checks.check(
+        description is not None and all(term in description for term in ("Bill of Lading", "Commercial Invoice", "Packing List", "GPSR")),
+        "freightdoc description covers the 3-way check and GPSR",
+        str(description),
+    )
+    checks.check(
+        meta_content(index_html, "property", "og:url") == "https://2thetalab.com/freightdoc/"
+        and meta_content(index_html, "property", "og:image") == "https://2thetalab.com/og-card.png",
+        "freightdoc OG metadata points at its canonical URL and social card",
+    )
+    checks.check(
+        '<meta name="twitter:card" content="summary_large_image">' in index_html
+        and meta_content(index_html, "name", "twitter:image") == "https://2thetalab.com/og-card.png",
+        "freightdoc Twitter card metadata is complete",
+    )
+    json_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', index_html, re.S)
+    jsonld_ok = False
+    try:
+        payload = json.loads(json_blocks[0]) if json_blocks else {}
+        jsonld_ok = payload.get("@type") == "SoftwareApplication" and payload.get("url") == "https://2thetalab.com/freightdoc/"
+    except json.JSONDecodeError:
+        jsonld_ok = False
+    checks.check(jsonld_ok, "freightdoc JSON-LD is a SoftwareApplication on the canonical URL")
+
+    actual_samples = sorted(path.name for path in (demo / "samples").glob("*.png"))
+    checks.check(actual_samples == sorted(FREIGHTDOC_SAMPLES), "freightdoc ships exactly the six sample scans", ", ".join(actual_samples))
+    dimensions = [png_size(demo / "samples" / name) for name in FREIGHTDOC_SAMPLES]
+    checks.check(all(size == (1240, 1754) for size in dimensions), "all six FreightDoc samples are 1240x1754 PNGs", str(dimensions))
+
+    bundles = bundles_payload.get("bundles", [])
+    checks.check(
+        len(bundles) == 2 and all(len(bundle.get("documents", [])) == 3 for bundle in bundles),
+        "freightdoc bundle data carries two 3-document shipments",
+        str([len(bundle.get("documents", [])) for bundle in bundles]),
+    )
+    by_id = {audit["bundle"]["id"]: audit for audit in audits_payload.get("audits", [])}
+    first = by_id.get("ship1_electronics_la", {})
+    second = by_id.get("ship2_autoparts_rotterdam", {})
+    checks.check(
+        first.get("summary", {}).get("verdict") == "HOLD"
+        and first.get("summary", {}).get("discrepancies") == 5
+        and first.get("summary", {}).get("risk_exposure_usd") == 5825
+        and first.get("summary", {}).get("by_severity") == {"CRITICAL": 2, "HIGH": 2, "WARNING": 1},
+        "ship1 audit matches engine: HOLD, 5 findings, $5,825",
+        str(first.get("summary")),
+    )
+    checks.check(
+        second.get("summary", {}).get("verdict") == "HOLD"
+        and second.get("summary", {}).get("discrepancies") == 5
+        and second.get("summary", {}).get("risk_exposure_usd") == 8200
+        and second.get("summary", {}).get("by_severity") == {"CRITICAL": 3, "HIGH": 2, "WARNING": 0},
+        "ship2 audit matches engine: HOLD, 5 findings, $8,200",
+        str(second.get("summary")),
+    )
+    checks.check(
+        all(len(audit.get("field_matrix", [])) == 12 and len(audit.get("documents", [])) == 3 for audit in (first, second)),
+        "both FreightDoc audits carry the 12-field matrix and 3 documents",
+    )
+    gpsr_audit = gpsr_payload.get("audit", {})
+    checks.check(
+        gpsr_payload.get("sample", {}).get("product_name") == "VOLTEDGE 2000 Portable Power Station"
+        and gpsr_audit.get("status") == "NOT_READY"
+        and gpsr_audit.get("score") == 16
+        and len(gpsr_audit.get("findings", [])) == 6
+        and gpsr_audit.get("summary", {}).get("checks_passed") == 3,
+        "GPSR sample matches engine: NOT_READY, 16/100, 6 findings",
+        str(gpsr_audit.get("summary")),
+    )
+
+    runtime = index_html + styles + app_source
+    found_hosts = [host for host in FORBIDDEN_HOSTS if host in runtime]
+    checks.check(not found_hosts, "freightdoc has zero forbidden CDN scripts/fonts", ", ".join(found_hosts))
+    script_sources = re.findall(r'<script[^>]+src="([^"]+)"', index_html)
+    checks.check(all(not source.startswith(("http://", "https://", "//")) for source in script_sources), "all FreightDoc scripts are local", ", ".join(script_sources))
+    missing_refs = [
+        ref for ref in local_refs(index_html)
+        if not (local_target(ref, demo) and local_target(ref, demo).is_file())
+    ]
+    checks.check(not missing_refs, "all FreightDoc local href/src references resolve", ", ".join(missing_refs))
+
+    personal_hits: list[str] = []
+    for name in ("index.html", "app.js", "styles.css", "data/bundles.json", "data/audits.json", "data/gpsr.json"):
+        text = (demo / name).read_text(encoding="utf-8")
+        for allowed in PERSONAL_ALLOWLIST:
+            text = text.replace(allowed, "")
+        for line_number, line in enumerate(text.splitlines(), 1):
+            if re.search(PERSONAL_NAME, line, re.IGNORECASE):
+                personal_hits.append(f"freightdoc/{name}:{line_number}: {line.strip()[:120]}")
+    checks.check(not personal_hits, "freightdoc carries no personal brand name outside the pilot email", " | ".join(personal_hits))
+
+    forbidden_hits: list[str] = []
+    for name in ("data/bundles.json", "data/audits.json", "data/gpsr.json"):
+        text = (demo / name).read_text(encoding="utf-8")
+        forbidden_hits.extend(f"freightdoc/{name}: {match.group(0)}" for match in FREIGHTDOC_FORBIDDEN_TERMS.finditer(text))
+    for match in FREIGHTDOC_FORBIDDEN_TERMS.finditer(visible_text(index_html)):
+        forbidden_hits.append(f"freightdoc/index.html: {match.group(0)}")
+    checks.check(not forbidden_hits, "freightdoc carries no internal bot names or codenames", " | ".join(forbidden_hits))
 
 
 def free_port() -> int:
@@ -802,7 +956,24 @@ def page_state(page: ChromePage) -> dict:
 
 def check_runtime(checks: Checks, page: ChromePage, base_url: str) -> None:
     checks.section("Runtime HTTP")
-    for path in ("", "studio/", "llms.txt", "sitemap.xml", "robots.txt", "og-card.png", "favicon.svg", "styles.css", "app.js"):
+    for path in (
+        "",
+        "studio/",
+        "freightdoc/",
+        "freightdoc/data/bundles.json",
+        "freightdoc/data/audits.json",
+        "freightdoc/data/gpsr.json",
+        "freightdoc/app.js",
+        "freightdoc/styles.css",
+        "freightdoc/samples/ship1_electronics_la_bol.png",
+        "llms.txt",
+        "sitemap.xml",
+        "robots.txt",
+        "og-card.png",
+        "favicon.svg",
+        "styles.css",
+        "app.js",
+    ):
         try:
             status = http_status(base_url + path)
         except OSError as error:
@@ -929,6 +1100,207 @@ def check_studio_runtime(checks: Checks, page: ChromePage, base_url: str) -> Non
     checks.check(not console_errors and not page_errors, "studio Chinese mode console.error = 0 and pageerror = 0", " | ".join(console_errors + page_errors))
 
 
+def wait_for_value(page: ChromePage, expression: str, timeout: float = 12.0) -> object:
+    deadline = time.time() + timeout
+    value: object = None
+    while time.time() < deadline:
+        value = page.evaluate(expression)
+        if value:
+            return value
+        time.sleep(0.1)
+    return value
+
+
+def check_freightdoc_runtime(checks: Checks, page: ChromePage, base_url: str) -> None:
+    checks.section("FreightDoc runtime")
+    page.set_viewport(1440, 900, False)
+    page.navigate(base_url + "freightdoc/")
+    wait_for_value(page, "Boolean(window.FreightDocDemo && window.FreightDocDemo.isReady())")
+
+    raw = page.evaluate(
+        "JSON.stringify({"
+        " title: document.title,"
+        " text: document.body.innerText,"
+        " findings: document.querySelectorAll('.finding-card').length,"
+        " matrixRows: document.querySelectorAll('#matrix tbody tr').length,"
+        " docTabs: document.querySelectorAll('.doc-tab').length,"
+        " samplesLoaded: window.FreightDocDemo.state.samplesLoaded,"
+        " samplesReady: window.FreightDocDemo.state.samplesReady,"
+        " imagesOk: Array.prototype.every.call(document.images, function (img) { return img.complete && img.naturalWidth > 0; }),"
+        " gpsr: (function () { var r = window.FreightDocDemo.gpsr(); return r ? {score: r.score, status: r.status, findings: r.findings.length, checks: r.summary.checks_passed} : null; })(),"
+        " scrollWidth: document.documentElement.scrollWidth,"
+        " innerWidth: window.innerWidth"
+        "})"
+    )
+    state = json.loads(str(raw))
+    checks.check("FreightDoc Guard" in state["title"], "freightdoc title is set", state["title"])
+    checks.check("HOLD" in state["text"] and "$5,825" in state["text"], "freightdoc renders HOLD with $5,825 exposure")
+    checks.check(state["findings"] == 5, "freightdoc renders 5 findings", str(state["findings"]))
+    checks.check(state["matrixRows"] == 12, "freightdoc renders the 12-field matrix", str(state["matrixRows"]))
+    checks.check(state["docTabs"] == 3, "freightdoc exposes BOL, invoice and packing-list tabs", str(state["docTabs"]))
+    checks.check(state["samplesReady"] and state["samplesLoaded"] == 6, "all 6 FreightDoc sample PNGs load", str(state["samplesLoaded"]))
+    checks.check(state["imagesOk"], "all visible FreightDoc images are loaded")
+    checks.check(
+        state["gpsr"] is not None
+        and state["gpsr"]["score"] == 16
+        and state["gpsr"]["status"] == "NOT_READY"
+        and state["gpsr"]["findings"] == 6
+        and state["gpsr"]["checks"] == 3,
+        "GPSR sample renders 16/100 with 6 findings",
+        str(state["gpsr"]),
+    )
+    checks.check(
+        state["scrollWidth"] <= state["innerWidth"] + 1,
+        f"freightdoc desktop has no horizontal overflow ({state['scrollWidth']} <= {state['innerWidth']})",
+    )
+
+    page.evaluate("(function () { var b = document.querySelector('.finding-card [data-locate]'); if (b) b.click(); return true; })()")
+    time.sleep(1.0)
+    locate_raw = page.evaluate(
+        "JSON.stringify({"
+        " zoom: (document.getElementById('docStage') || {}).style ? document.getElementById('docStage').style.width : '',"
+        " activeBoxes: document.querySelectorAll('.doc-box.active').length,"
+        " activeId: window.FreightDocDemo.state.active,"
+        " activeDoc: window.FreightDocDemo.state.doc"
+        "})"
+    )
+    locate = json.loads(str(locate_raw))
+    checks.check(
+        locate["zoom"] == "155%" and locate["activeBoxes"] >= 1 and bool(locate["activeId"]),
+        "clicking Locate zooms to 155% and activates the source box",
+        str(locate),
+    )
+
+    report_raw = page.evaluate(
+        "JSON.stringify((function () {"
+        " var j = JSON.parse(window.FreightDocDemo.reportJson());"
+        " var h = window.FreightDocDemo.reportHtml();"
+        " return {"
+        "   discrepancies: j.discrepancies.length,"
+        "   exposure: j.summary.risk_exposure_usd,"
+        "   htmlTitle: h.indexOf('3-Way Document Audit') >= 0,"
+        "   appendix: h.indexOf('Grounding appendix') >= 0,"
+        "   boxes: h.indexOf('[x, y, w, h]') >= 0"
+        " };"
+        "})())"
+    )
+    report = json.loads(str(report_raw))
+    checks.check(
+        report["discrepancies"] == 5 and report["exposure"] == 5825 and report["htmlTitle"] and report["appendix"] and report["boxes"],
+        "client-side HTML and JSON reports carry findings and grounding appendix",
+        str(report),
+    )
+
+    page.evaluate("document.querySelectorAll('.bundle-tab')[1].click()")
+    wait_for_value(
+        page,
+        "Boolean(window.FreightDocDemo.state.bundle"
+        " && window.FreightDocDemo.state.bundle.id === 'ship2_autoparts_rotterdam'"
+        " && window.FreightDocDemo.state.audit"
+        " && document.body.innerText.indexOf('$8,200') >= 0)",
+    )
+    second_raw = page.evaluate(
+        "JSON.stringify({"
+        " exposure: window.FreightDocDemo.state.audit.summary.risk_exposure_usd,"
+        " findings: document.querySelectorAll('.finding-card').length,"
+        " verdict: window.FreightDocDemo.state.audit.summary.verdict"
+        "})"
+    )
+    second = json.loads(str(second_raw))
+    checks.check(
+        second["exposure"] == 8200 and second["findings"] == 5 and second["verdict"] == "HOLD",
+        "second bundle switches to HOLD with $8,200 and 5 findings",
+        str(second),
+    )
+
+    page.evaluate(
+        "(function () {"
+        " var payload = {id: 'pilot-test', title: 'Pilot test bundle', documents: ["
+        "   {id: 'bol', label: 'Bill of Lading', fields: {shipper: {raw: 'A'}, consignee: {raw: 'B'}}},"
+        "   {id: 'ci', label: 'Commercial Invoice', fields: {shipper: {raw: 'A'}, consignee: {raw: 'B'}}},"
+        "   {id: 'pl', label: 'Packing List', fields: {shipper: {raw: 'A'}, consignee: {raw: 'B'}}}"
+        " ]};"
+        " var file = new File([JSON.stringify(payload)], 'bundle.json', {type: 'application/json'});"
+        " window.FreightDocDemo.upload([file]);"
+        " return true;"
+        "})()"
+    )
+    wait_for_value(page, "Boolean(window.FreightDocDemo.state.pilot && document.querySelector('.pilot-card .btn'))")
+    pilot_raw = page.evaluate(
+        "JSON.stringify({"
+        " kind: window.FreightDocDemo.state.pilot.kind,"
+        " docs: window.FreightDocDemo.state.pilot.documentCount,"
+        " pilotText: document.querySelector('.pilot-card').innerText,"
+        " cta: document.querySelector('.pilot-card .btn').getAttribute('href')"
+        "})"
+    )
+    pilot = json.loads(str(pilot_raw))
+    checks.check(
+        pilot["kind"] == "json" and pilot["docs"] == 3 and "JSON bundle received" in pilot["pilotText"]
+        and str(pilot["cta"]).startswith("mailto:yiouliu2333@gmail.com"),
+        "custom JSON upload shows a local preflight and pilot email CTA",
+        str(pilot),
+    )
+    page.evaluate("document.querySelectorAll('.bundle-tab')[0].click()")
+    wait_for_value(
+        page,
+        "Boolean(window.FreightDocDemo.state.bundle"
+        " && window.FreightDocDemo.state.bundle.id === 'ship1_electronics_la'"
+        " && window.FreightDocDemo.state.audit)",
+    )
+
+    page.evaluate(
+        "(function () {"
+        " document.getElementById('gpsrRpName').value = 'Acme EU Compliance GmbH';"
+        " document.getElementById('gpsrRpAddress').value = 'Hafenstrasse 1, 20359 Hamburg, Germany';"
+        " document.getElementById('gpsrRpEmail').value = 'rp@example.eu';"
+        " document.getElementById('gpsrRun').click();"
+        " return true;"
+        "})()"
+    )
+    time.sleep(0.35)
+    interactive_raw = page.evaluate(
+        "JSON.stringify((function () {"
+        " var r = window.FreightDocDemo.gpsr();"
+        " return {score: r.score, status: r.status,"
+        "   hasRpGap: r.findings.some(function (f) { return f.code === 'GPSR-RP-MISSING'; })};"
+        "})())"
+    )
+    interactive = json.loads(str(interactive_raw))
+    checks.check(
+        interactive["score"] > 16 and interactive["status"] == "CONDITIONAL" and not interactive["hasRpGap"],
+        "editing the responsible person reruns the GPSR check client-side",
+        str(interactive),
+    )
+    page.evaluate("document.getElementById('gpsrSample').click()")
+    time.sleep(0.25)
+
+    console_errors, page_errors = page.error_report()
+    checks.check(not console_errors and not page_errors, "freightdoc console.error = 0 and pageerror = 0", " | ".join(console_errors + page_errors))
+
+    page.set_viewport(390, 844, True)
+    page.navigate(base_url + "freightdoc/")
+    wait_for_value(page, "Boolean(window.FreightDocDemo && window.FreightDocDemo.isReady())")
+    mobile_raw = page.evaluate(
+        "JSON.stringify({"
+        " findings: document.querySelectorAll('.finding-card').length,"
+        " samplesLoaded: window.FreightDocDemo.state.samplesLoaded,"
+        " imagesOk: Array.prototype.every.call(document.images, function (img) { return img.complete && img.naturalWidth > 0; }),"
+        " scrollWidth: document.documentElement.scrollWidth,"
+        " innerWidth: window.innerWidth"
+        "})"
+    )
+    mobile = json.loads(str(mobile_raw))
+    checks.check(mobile["findings"] == 5, "freightdoc mobile keeps all 5 findings", str(mobile["findings"]))
+    checks.check(mobile["samplesLoaded"] == 6 and mobile["imagesOk"], "freightdoc mobile loads all sample images", str(mobile["samplesLoaded"]))
+    checks.check(
+        mobile["scrollWidth"] <= mobile["innerWidth"] + 1,
+        f"freightdoc mobile has no horizontal overflow ({mobile['scrollWidth']} <= {mobile['innerWidth']})",
+    )
+    console_errors, page_errors = page.error_report()
+    checks.check(not console_errors and not page_errors, "freightdoc mobile console.error = 0 and pageerror = 0", " | ".join(console_errors + page_errors))
+
+
 def take_screenshots(checks: Checks, page: ChromePage, base_url: str) -> None:
     checks.section("Screenshots")
     VERIFY_DIR.mkdir(parents=True, exist_ok=True)
@@ -939,11 +1311,15 @@ def take_screenshots(checks: Checks, page: ChromePage, base_url: str) -> None:
         ("mobile-zh-390.png", 390, 844, "?lang=zh", True, True),
         ("studio-en-1440.png", 1440, 900, "studio/?lang=en", False, True),
         ("studio-zh-1440.png", 1440, 900, "studio/?lang=zh", False, True),
+        ("freightdoc-desktop-1440.png", 1440, 900, "freightdoc/", False, True),
+        ("freightdoc-mobile-390.png", 390, 844, "freightdoc/", True, True),
     ]
     for filename, width, height, path, mobile, check_size in shots:
         output = VERIFY_DIR / filename
         page.set_viewport(width, height, mobile)
         page.navigate(base_url + path)
+        if path.startswith("freightdoc/"):
+            wait_for_value(page, "Boolean(window.FreightDocDemo && window.FreightDocDemo.isReady())")
         state = page_state(page)
         expected_lang = "zh-CN" if "lang=zh" in path else "en"
         checks.check(state["lang"] == expected_lang, f"{filename} renders in {expected_lang}", str(state["lang"]))
@@ -1007,6 +1383,7 @@ def main() -> int:
                     try:
                         check_runtime(checks, page, base_url)
                         check_studio_runtime(checks, page, base_url)
+                        check_freightdoc_runtime(checks, page, base_url)
                         take_screenshots(checks, page, base_url)
                     finally:
                         page.close()
@@ -1029,6 +1406,8 @@ def main() -> int:
             "mobile-zh-390.png",
             "studio-en-1440.png",
             "studio-zh-1440.png",
+            "freightdoc-desktop-1440.png",
+            "freightdoc-mobile-390.png",
             "desktop-en-full.png",
             "desktop-zh-full.png",
             "mobile-en-full.png",

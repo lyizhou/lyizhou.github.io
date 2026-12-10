@@ -1,0 +1,2698 @@
+{
+  "generated_from": "freightdoc-guard/app/engine.py",
+  "engine_version": "0.1.0",
+  "audits": [
+    {
+      "bundle": {
+        "id": "ship1_electronics_la",
+        "title": "Shenzhen Electronics to Port of Los Angeles",
+        "lane": "Yantian, CN  ->  Los Angeles, US",
+        "date": "04 SEP 2026",
+        "synthetic": true
+      },
+      "summary": {
+        "documents": 3,
+        "fields_checked": 12,
+        "fields_matched": 7,
+        "discrepancies": 5,
+        "by_severity": {
+          "CRITICAL": 2,
+          "HIGH": 2,
+          "WARNING": 1
+        },
+        "verdict": "HOLD",
+        "score": 23,
+        "risk_exposure_usd": 5825,
+        "engine_ms": 0.5
+      },
+      "documents": [
+        {
+          "id": "bol",
+          "label": "Bill of Lading",
+          "file": "ship1_electronics_la_bol.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "SZLA-2409-1174",
+              "bbox": [
+                0.04839,
+                0.07697,
+                0.08468,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "YANTIAN, CN",
+              "bbox": [
+                0.05726,
+                0.27081,
+                0.06613,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "LOS ANGELES, US",
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.09113,
+                0.00969
+              ]
+            },
+            "container_no": {
+              "raw": "CSNU 482913-7",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8507.60",
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ]
+            },
+            "carton_count": {
+              "raw": "120 CARTONS",
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "2,480.00 KGS",
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.07581,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "2,180.00 KGS",
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.07581,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB YANTIAN",
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.06855,
+                0.00855
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 104,220.00",
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.08468,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "ci",
+          "label": "Commercial Invoice",
+          "file": "ship1_electronics_la_ci.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "SZLA-2409-1174",
+              "bbox": [
+                0.37581,
+                0.07697,
+                0.08468,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "PACIFIC RIM TRADING LC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.1371,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "YANTIAN, CN",
+              "bbox": [
+                0.05726,
+                0.2309,
+                0.06613,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "LOS ANGELES, US",
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.09113,
+                0.00969
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB YANTIAN",
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.06855,
+                0.00855
+              ]
+            },
+            "container_no": {
+              "raw": "CSNU 482913-7",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8507.80",
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 104,220.00",
+              "bbox": [
+                0.84597,
+                0.52109,
+                0.09435,
+                0.00912
+              ]
+            },
+            "carton_count": {
+              "raw": "120",
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "2,480.00",
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05081,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "2,180.00",
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05081,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "pl",
+          "label": "Packing List",
+          "file": "ship1_electronics_la_pl.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "SZLA-2409-1174",
+              "bbox": [
+                0.37581,
+                0.07697,
+                0.08468,
+                0.00798
+              ]
+            },
+            "container_no": {
+              "raw": "CSNU 482913-1",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "YANTIAN, CN",
+              "bbox": [
+                0.05726,
+                0.21608,
+                0.06371,
+                0.00912
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "LOS ANGELES, US",
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.0871,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB YANTIAN",
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06613,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8507.60",
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ]
+            },
+            "carton_count": {
+              "raw": "118 CARTONS",
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "2,180.00 KGS",
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05403,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "2,840.00 KGS",
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05403,
+                0.00798
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 104,220.00",
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.08065,
+                0.00855
+              ]
+            }
+          }
+        }
+      ],
+      "discrepancies": [
+        {
+          "id": "ship1_electronics_la:container_no",
+          "field": "container_no",
+          "label": "Container No.",
+          "severity": "CRITICAL",
+          "kind": "value_mismatch",
+          "confidence": 0.99,
+          "message": "Container No. does not match across the document set",
+          "detail": "Bill of Lading: CSNU 482913-7  |  Commercial Invoice: CSNU 482913-7  |  Packing List: CSNU 482913-1",
+          "note": "Container values are not equivalent; terminal and Customs matching will fail.",
+          "values": {
+            "bol": {
+              "raw": "CSNU 482913-7",
+              "normalized": "CSNU4829137",
+              "present": true,
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ]
+            },
+            "ci": {
+              "raw": "CSNU 482913-7",
+              "normalized": "CSNU4829137",
+              "present": true,
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ]
+            },
+            "pl": {
+              "raw": "CSNU 482913-1",
+              "normalized": "CSNU4829131",
+              "present": true,
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "CSNU 482913-7",
+              "normalized": "CSNU4829137",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "CSNU 482913-7",
+              "normalized": "CSNU4829137",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "CSNU 482913-1",
+              "normalized": "CSNU4829131",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ],
+              "mismatch": true
+            }
+          ],
+          "risk_note": "A wrong container number prevents terminal and Customs matching and can trigger a hold.",
+          "estimated_risk_usd": 2500,
+          "recommended_action": "Verify the ISO 6346 check digit and correct every document to the actual container.",
+          "similarity": null
+        },
+        {
+          "id": "ship1_electronics_la:hs_code",
+          "field": "hs_code",
+          "label": "HS Code",
+          "severity": "CRITICAL",
+          "kind": "value_mismatch",
+          "confidence": 0.99,
+          "message": "HS Code does not match across the document set",
+          "detail": "Bill of Lading: 8507.60  |  Commercial Invoice: 8507.80  |  Packing List: 8507.60  -  6-digit customs classification differs; duty treatment may change.",
+          "note": "6-digit customs classification differs; duty treatment may change.",
+          "values": {
+            "bol": {
+              "raw": "8507.60",
+              "normalized": "850760",
+              "present": true,
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ]
+            },
+            "ci": {
+              "raw": "8507.80",
+              "normalized": "850780",
+              "present": true,
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ]
+            },
+            "pl": {
+              "raw": "8507.60",
+              "normalized": "850760",
+              "present": true,
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "8507.60",
+              "normalized": "850760",
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "8507.80",
+              "normalized": "850780",
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ],
+              "mismatch": true
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "8507.60",
+              "normalized": "850760",
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ],
+              "mismatch": false
+            }
+          ],
+          "risk_note": "HS classification mismatch changes duty and can trigger reclassification, penalties or seizure.",
+          "estimated_risk_usd": 2500,
+          "recommended_action": "Obtain a binding classification and align the 6-digit HS code on invoice and packing list.",
+          "similarity": null
+        },
+        {
+          "id": "ship1_electronics_la:carton_count",
+          "field": "carton_count",
+          "label": "Carton Count",
+          "severity": "HIGH",
+          "kind": "value_mismatch",
+          "confidence": 0.99,
+          "message": "Carton Count does not match across the document set",
+          "detail": "Bill of Lading: 120 CARTONS  |  Commercial Invoice: 120  |  Packing List: 118 CARTONS  -  118 vs 120 (delta 2)",
+          "note": "118 vs 120 (delta 2).",
+          "values": {
+            "bol": {
+              "raw": "120 CARTONS",
+              "normalized": "120",
+              "present": true,
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ]
+            },
+            "ci": {
+              "raw": "120",
+              "normalized": "120",
+              "present": true,
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ]
+            },
+            "pl": {
+              "raw": "118 CARTONS",
+              "normalized": "118",
+              "present": true,
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "120 CARTONS",
+              "normalized": "120",
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "120",
+              "normalized": "120",
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "118 CARTONS",
+              "normalized": "118",
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ],
+              "mismatch": true
+            }
+          ],
+          "risk_note": "Package count mismatch triggers inspection and can void cargo insurance coverage.",
+          "estimated_risk_usd": 400,
+          "recommended_action": "Recount at the warehouse and issue a corrected packing list and BOL.",
+          "similarity": null
+        },
+        {
+          "id": "ship1_electronics_la:gross_weight_kg",
+          "field": "gross_weight_kg",
+          "label": "Gross Weight",
+          "severity": "HIGH",
+          "kind": "numeric_transposition",
+          "confidence": 0.99,
+          "message": "Gross Weight does not match across the document set",
+          "detail": "Bill of Lading: 2,480.00 KGS  |  Commercial Invoice: 2,480.00  |  Packing List: 2,840.00 KGS  (digit transposition detected: the same digits appear in a different order)  -  2,480 vs 2,840 kg (delta 360 kg)",
+          "note": "Digit transposition detected: 2,480 vs 2,840 kg (delta 360 kg).",
+          "values": {
+            "bol": {
+              "raw": "2,480.00 KGS",
+              "normalized": "2480.0",
+              "present": true,
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.07581,
+                0.00912
+              ]
+            },
+            "ci": {
+              "raw": "2,480.00",
+              "normalized": "2480.0",
+              "present": true,
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05081,
+                0.00912
+              ]
+            },
+            "pl": {
+              "raw": "2,840.00 KGS",
+              "normalized": "2840.0",
+              "present": true,
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05403,
+                0.00798
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "2,480.00 KGS",
+              "normalized": "2480.0",
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.07581,
+                0.00912
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "2,480.00",
+              "normalized": "2480.0",
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05081,
+                0.00912
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "2,840.00 KGS",
+              "normalized": "2840.0",
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05403,
+                0.00798
+              ],
+              "mismatch": true
+            }
+          ],
+          "risk_note": "Gross weight mismatch against VGM/terminal data causes re-weigh, restow or loading refusal.",
+          "estimated_risk_usd": 350,
+          "recommended_action": "Re-weigh the pallets, update the VGM and align the BOL, invoice and packing list.",
+          "similarity": null
+        },
+        {
+          "id": "ship1_electronics_la:consignee",
+          "field": "consignee",
+          "label": "Consignee",
+          "severity": "WARNING",
+          "kind": "typo",
+          "confidence": 0.94,
+          "message": "Consignee does not match across the document set",
+          "detail": "Bill of Lading: PACIFIC RIM TRADING LLC  |  Commercial Invoice: PACIFIC RIM TRADING LC  |  Packing List: PACIFIC RIM TRADING LLC  (names 94% similar - likely a typo or formatting difference)",
+          "note": "Names are 94% similar - likely a typo in one document.",
+          "values": {
+            "bol": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "normalized": "PACIFICRIMTRADING",
+              "present": true,
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ]
+            },
+            "ci": {
+              "raw": "PACIFIC RIM TRADING LC",
+              "normalized": "PACIFICRIMTRADINGLC",
+              "present": true,
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.1371,
+                0.00912
+              ]
+            },
+            "pl": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "normalized": "PACIFICRIMTRADING",
+              "present": true,
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "PACIFIC RIM TRADING LLC",
+              "normalized": "PACIFICRIMTRADING",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "PACIFIC RIM TRADING LC",
+              "normalized": "PACIFICRIMTRADINGLC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.1371,
+                0.00912
+              ],
+              "mismatch": true
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "PACIFIC RIM TRADING LLC",
+              "normalized": "PACIFICRIMTRADING",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ],
+              "mismatch": false
+            }
+          ],
+          "risk_note": "Consignee mismatch is a leading cause of customs holds and refused cargo release.",
+          "estimated_risk_usd": 75,
+          "recommended_action": "Fix the typo in the consignee/shipper name and reissue the affected document; keep the legal entity unchanged.",
+          "similarity": 0.944
+        }
+      ],
+      "field_matrix": [
+        {
+          "field": "shipper",
+          "label": "Shipper",
+          "severity_base": "HIGH",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "normalized": "SHENZHENHANWEIELECTRONICS",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "normalized": "SHENZHENHANWEIELECTRONICS",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "SHENZHEN HANWEI ELECTRONICS CO., LTD.",
+              "normalized": "SHENZHENHANWEIELECTRONICS",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.2371,
+                0.01026
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "consignee",
+          "label": "Consignee",
+          "severity_base": "CRITICAL",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "normalized": "PACIFICRIMTRADING",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "PACIFIC RIM TRADING LC",
+              "normalized": "PACIFICRIMTRADINGLC",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.1371,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "PACIFIC RIM TRADING LLC",
+              "normalized": "PACIFICRIMTRADING",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.14355,
+                0.00912
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship1_electronics_la:consignee"
+        },
+        {
+          "field": "bl_number",
+          "label": "B/L Number",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "SZLA-2409-1174",
+              "normalized": "SZLA24091174",
+              "bbox": [
+                0.04839,
+                0.07697,
+                0.08468,
+                0.00798
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "SZLA-2409-1174",
+              "normalized": "SZLA24091174",
+              "bbox": [
+                0.37581,
+                0.07697,
+                0.08468,
+                0.00798
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "SZLA-2409-1174",
+              "normalized": "SZLA24091174",
+              "bbox": [
+                0.37581,
+                0.07697,
+                0.08468,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "container_no",
+          "label": "Container No.",
+          "severity_base": "CRITICAL",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "CSNU 482913-7",
+              "normalized": "CSNU4829137",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "CSNU 482913-7",
+              "normalized": "CSNU4829137",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "CSNU 482913-1",
+              "normalized": "CSNU4829131",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship1_electronics_la:container_no"
+        },
+        {
+          "field": "port_of_loading",
+          "label": "Port of Loading",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "YANTIAN, CN",
+              "normalized": "YANTIAN",
+              "bbox": [
+                0.05726,
+                0.27081,
+                0.06613,
+                0.00969
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "YANTIAN, CN",
+              "normalized": "YANTIAN",
+              "bbox": [
+                0.05726,
+                0.2309,
+                0.06613,
+                0.00969
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "YANTIAN, CN",
+              "normalized": "YANTIAN",
+              "bbox": [
+                0.05726,
+                0.21608,
+                0.06371,
+                0.00912
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "port_of_discharge",
+          "label": "Port of Discharge",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "LOS ANGELES, US",
+              "normalized": "LOS ANGELES",
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.09113,
+                0.00969
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "LOS ANGELES, US",
+              "normalized": "LOS ANGELES",
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.09113,
+                0.00969
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "LOS ANGELES, US",
+              "normalized": "LOS ANGELES",
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.0871,
+                0.00912
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "carton_count",
+          "label": "Carton Count",
+          "severity_base": "HIGH",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "120 CARTONS",
+              "normalized": "120",
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "120",
+              "normalized": "120",
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "118 CARTONS",
+              "normalized": "118",
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship1_electronics_la:carton_count"
+        },
+        {
+          "field": "gross_weight_kg",
+          "label": "Gross Weight",
+          "severity_base": "HIGH",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "2,480.00 KGS",
+              "normalized": "2480.0",
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.07581,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "2,480.00",
+              "normalized": "2480.0",
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05081,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "2,840.00 KGS",
+              "normalized": "2840.0",
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05403,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship1_electronics_la:gross_weight_kg"
+        },
+        {
+          "field": "net_weight_kg",
+          "label": "Net Weight",
+          "severity_base": "HIGH",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "2,180.00 KGS",
+              "normalized": "2180.0",
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.07581,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "2,180.00",
+              "normalized": "2180.0",
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05081,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "2,180.00 KGS",
+              "normalized": "2180.0",
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05403,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "hs_code",
+          "label": "HS Code",
+          "severity_base": "CRITICAL",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "8507.60",
+              "normalized": "850760",
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "8507.80",
+              "normalized": "850780",
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "8507.60",
+              "normalized": "850760",
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship1_electronics_la:hs_code"
+        },
+        {
+          "field": "declared_value_usd",
+          "label": "Declared Value",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "USD 104,220.00",
+              "normalized": "104220.0",
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.08468,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "USD 104,220.00",
+              "normalized": "104220.0",
+              "bbox": [
+                0.84597,
+                0.52109,
+                0.09435,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "USD 104,220.00",
+              "normalized": "104220.0",
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.08065,
+                0.00855
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "incoterms",
+          "label": "Incoterms",
+          "severity_base": "HIGH",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "FOB YANTIAN",
+              "normalized": "FOB",
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.06855,
+                0.00855
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "FOB YANTIAN",
+              "normalized": "FOB",
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.06855,
+                0.00855
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "FOB YANTIAN",
+              "normalized": "FOB",
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06613,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        }
+      ],
+      "generated_at": "2026-12-10T08:08:55+08:00",
+      "engine": {
+        "name": "freightdoc-guard",
+        "mode": "deterministic-local",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "bundle": {
+        "id": "ship2_autoparts_rotterdam",
+        "title": "Ningbo Auto Parts to Port of Rotterdam",
+        "lane": "Ningbo, CN  ->  Rotterdam, NL",
+        "date": "12 NOV 2026",
+        "synthetic": true
+      },
+      "summary": {
+        "documents": 3,
+        "fields_checked": 12,
+        "fields_matched": 7,
+        "discrepancies": 5,
+        "by_severity": {
+          "CRITICAL": 3,
+          "HIGH": 2,
+          "WARNING": 0
+        },
+        "verdict": "HOLD",
+        "score": 0,
+        "risk_exposure_usd": 8200,
+        "engine_ms": 0.3
+      },
+      "documents": [
+        {
+          "id": "bol",
+          "label": "Bill of Lading",
+          "file": "ship2_autoparts_rotterdam_bol.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "NBRT-2602-8841",
+              "bbox": [
+                0.04758,
+                0.07697,
+                0.08548,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "NINGBO, CN",
+              "bbox": [
+                0.05806,
+                0.27081,
+                0.0621,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "ROTTERDAM, NL",
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.08306,
+                0.00969
+              ]
+            },
+            "container_no": {
+              "raw": "TGHU 772104-2",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8708.29",
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ]
+            },
+            "carton_count": {
+              "raw": "240 CARTONS",
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "19,860.00 KGS",
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.08226,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "18,420.00 KGS",
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.08226,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "CIF ROTTERDAM",
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.08387,
+                0.00855
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 84,500.00",
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.07903,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "ci",
+          "label": "Commercial Invoice",
+          "file": "ship2_autoparts_rotterdam_ci.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "NBRT-2602-8841",
+              "bbox": [
+                0.375,
+                0.07697,
+                0.08548,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "NINGBO, CN",
+              "bbox": [
+                0.05806,
+                0.2309,
+                0.0621,
+                0.00969
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "ROTTERDAM, NL",
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.08306,
+                0.00969
+              ]
+            },
+            "incoterms": {
+              "raw": "CIF ROTTERDAM",
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.08387,
+                0.00855
+              ]
+            },
+            "container_no": {
+              "raw": "TGHU 772104-2",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8708.29",
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 94,500.00",
+              "bbox": [
+                0.85242,
+                0.52109,
+                0.0879,
+                0.00912
+              ]
+            },
+            "carton_count": {
+              "raw": "240",
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "19,860.00",
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05645,
+                0.00912
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "18,420.00",
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05645,
+                0.00912
+              ]
+            }
+          }
+        },
+        {
+          "id": "pl",
+          "label": "Packing List",
+          "file": "ship2_autoparts_rotterdam_pl.png",
+          "width": 1240,
+          "height": 1754,
+          "fields": {
+            "bl_number": {
+              "raw": "NBRT-2602-8841",
+              "bbox": [
+                0.375,
+                0.07697,
+                0.08548,
+                0.00798
+              ]
+            },
+            "container_no": {
+              "raw": "TGHU 772014-2",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ]
+            },
+            "shipper": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ]
+            },
+            "consignee": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ]
+            },
+            "port_of_loading": {
+              "raw": "NINGBO, CN",
+              "bbox": [
+                0.05806,
+                0.21608,
+                0.05968,
+                0.00912
+              ]
+            },
+            "port_of_discharge": {
+              "raw": "HAMBURG, DE",
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.07016,
+                0.00912
+              ]
+            },
+            "incoterms": {
+              "raw": "FOB NINGBO",
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06371,
+                0.00798
+              ]
+            },
+            "hs_code": {
+              "raw": "8708.29",
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ]
+            },
+            "carton_count": {
+              "raw": "240 CARTONS",
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ]
+            },
+            "net_weight_kg": {
+              "raw": "18,240.00 KGS",
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05806,
+                0.00798
+              ]
+            },
+            "gross_weight_kg": {
+              "raw": "19,860.00 KGS",
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05806,
+                0.00798
+              ]
+            },
+            "declared_value_usd": {
+              "raw": "USD 84,500.00",
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.07581,
+                0.00855
+              ]
+            }
+          }
+        }
+      ],
+      "discrepancies": [
+        {
+          "id": "ship2_autoparts_rotterdam:container_no",
+          "field": "container_no",
+          "label": "Container No.",
+          "severity": "CRITICAL",
+          "kind": "value_mismatch",
+          "confidence": 0.99,
+          "message": "Container No. does not match across the document set",
+          "detail": "Bill of Lading: TGHU 772104-2  |  Commercial Invoice: TGHU 772104-2  |  Packing List: TGHU 772014-2",
+          "note": "Container values are not equivalent; terminal and Customs matching will fail.",
+          "values": {
+            "bol": {
+              "raw": "TGHU 772104-2",
+              "normalized": "TGHU7721042",
+              "present": true,
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ]
+            },
+            "ci": {
+              "raw": "TGHU 772104-2",
+              "normalized": "TGHU7721042",
+              "present": true,
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ]
+            },
+            "pl": {
+              "raw": "TGHU 772014-2",
+              "normalized": "TGHU7720142",
+              "present": true,
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "TGHU 772104-2",
+              "normalized": "TGHU7721042",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "TGHU 772104-2",
+              "normalized": "TGHU7721042",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "TGHU 772014-2",
+              "normalized": "TGHU7720142",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ],
+              "mismatch": true
+            }
+          ],
+          "risk_note": "A wrong container number prevents terminal and Customs matching and can trigger a hold.",
+          "estimated_risk_usd": 2500,
+          "recommended_action": "Verify the ISO 6346 check digit and correct every document to the actual container.",
+          "similarity": null
+        },
+        {
+          "id": "ship2_autoparts_rotterdam:port_of_discharge",
+          "field": "port_of_discharge",
+          "label": "Port of Discharge",
+          "severity": "CRITICAL",
+          "kind": "value_mismatch",
+          "confidence": 0.99,
+          "message": "Port of Discharge does not match across the document set",
+          "detail": "Bill of Lading: ROTTERDAM, NL  |  Commercial Invoice: ROTTERDAM, NL  |  Packing List: HAMBURG, DE",
+          "note": "The values resolve to different destination ports.",
+          "values": {
+            "bol": {
+              "raw": "ROTTERDAM, NL",
+              "normalized": "ROTTERDAM",
+              "present": true,
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.08306,
+                0.00969
+              ]
+            },
+            "ci": {
+              "raw": "ROTTERDAM, NL",
+              "normalized": "ROTTERDAM",
+              "present": true,
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.08306,
+                0.00969
+              ]
+            },
+            "pl": {
+              "raw": "HAMBURG, DE",
+              "normalized": "HAMBURG",
+              "present": true,
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.07016,
+                0.00912
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "ROTTERDAM, NL",
+              "normalized": "ROTTERDAM",
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.08306,
+                0.00969
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "ROTTERDAM, NL",
+              "normalized": "ROTTERDAM",
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.08306,
+                0.00969
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "HAMBURG, DE",
+              "normalized": "HAMBURG",
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.07016,
+                0.00912
+              ],
+              "mismatch": true
+            }
+          ],
+          "risk_note": "Destination port mismatch misroutes cargo and creates redelivery and demurrage fees.",
+          "estimated_risk_usd": 2500,
+          "recommended_action": "Confirm the routing instruction and correct the BOL and packing list before arrival.",
+          "similarity": null
+        },
+        {
+          "id": "ship2_autoparts_rotterdam:declared_value_usd",
+          "field": "declared_value_usd",
+          "label": "Declared Value",
+          "severity": "CRITICAL",
+          "kind": "value_mismatch",
+          "confidence": 0.99,
+          "message": "Declared Value does not match across the document set",
+          "detail": "Bill of Lading: USD 84,500.00  |  Commercial Invoice: USD 94,500.00  |  Packing List: USD 84,500.00  -  USD 84,500 vs USD 94,500 (delta USD 10,000, 11.8%)",
+          "note": "USD 84,500 vs USD 94,500 (delta USD 10,000, 11.8%).",
+          "values": {
+            "bol": {
+              "raw": "USD 84,500.00",
+              "normalized": "84500.0",
+              "present": true,
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.07903,
+                0.00912
+              ]
+            },
+            "ci": {
+              "raw": "USD 94,500.00",
+              "normalized": "94500.0",
+              "present": true,
+              "bbox": [
+                0.85242,
+                0.52109,
+                0.0879,
+                0.00912
+              ]
+            },
+            "pl": {
+              "raw": "USD 84,500.00",
+              "normalized": "84500.0",
+              "present": true,
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.07581,
+                0.00855
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "USD 84,500.00",
+              "normalized": "84500.0",
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.07903,
+                0.00912
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "USD 94,500.00",
+              "normalized": "94500.0",
+              "bbox": [
+                0.85242,
+                0.52109,
+                0.0879,
+                0.00912
+              ],
+              "mismatch": true
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "USD 84,500.00",
+              "normalized": "84500.0",
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.07581,
+                0.00855
+              ],
+              "mismatch": false
+            }
+          ],
+          "risk_note": "Declared value mismatch is a customs valuation red flag; penalties can exceed the duty difference.",
+          "estimated_risk_usd": 2500,
+          "recommended_action": "Reconcile the invoice value with the BOL declaration and retain the valuation evidence.",
+          "similarity": null
+        },
+        {
+          "id": "ship2_autoparts_rotterdam:net_weight_kg",
+          "field": "net_weight_kg",
+          "label": "Net Weight",
+          "severity": "HIGH",
+          "kind": "numeric_transposition",
+          "confidence": 0.99,
+          "message": "Net Weight does not match across the document set",
+          "detail": "Bill of Lading: 18,420.00 KGS  |  Commercial Invoice: 18,420.00  |  Packing List: 18,240.00 KGS  (digit transposition detected: the same digits appear in a different order)  -  18,240 vs 18,420 kg (delta 180 kg)",
+          "note": "Digit transposition detected: 18,240 vs 18,420 kg (delta 180 kg).",
+          "values": {
+            "bol": {
+              "raw": "18,420.00 KGS",
+              "normalized": "18420.0",
+              "present": true,
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.08226,
+                0.00912
+              ]
+            },
+            "ci": {
+              "raw": "18,420.00",
+              "normalized": "18420.0",
+              "present": true,
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05645,
+                0.00912
+              ]
+            },
+            "pl": {
+              "raw": "18,240.00 KGS",
+              "normalized": "18240.0",
+              "present": true,
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05806,
+                0.00798
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "18,420.00 KGS",
+              "normalized": "18420.0",
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.08226,
+                0.00912
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "18,420.00",
+              "normalized": "18420.0",
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05645,
+                0.00912
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "18,240.00 KGS",
+              "normalized": "18240.0",
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05806,
+                0.00798
+              ],
+              "mismatch": true
+            }
+          ],
+          "risk_note": "Net weight mismatch can flag the customs entry for verification and delay release.",
+          "estimated_risk_usd": 350,
+          "recommended_action": "Reconcile the net weight with the packing list line items and invoice.",
+          "similarity": null
+        },
+        {
+          "id": "ship2_autoparts_rotterdam:incoterms",
+          "field": "incoterms",
+          "label": "Incoterms",
+          "severity": "HIGH",
+          "kind": "value_mismatch",
+          "confidence": 0.99,
+          "message": "Incoterms does not match across the document set",
+          "detail": "Bill of Lading: CIF ROTTERDAM  |  Commercial Invoice: CIF ROTTERDAM  |  Packing List: FOB NINGBO",
+          "note": "The Incoterms rule differs between documents.",
+          "values": {
+            "bol": {
+              "raw": "CIF ROTTERDAM",
+              "normalized": "CIF",
+              "present": true,
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.08387,
+                0.00855
+              ]
+            },
+            "ci": {
+              "raw": "CIF ROTTERDAM",
+              "normalized": "CIF",
+              "present": true,
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.08387,
+                0.00855
+              ]
+            },
+            "pl": {
+              "raw": "FOB NINGBO",
+              "normalized": "FOB",
+              "present": true,
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06371,
+                0.00798
+              ]
+            }
+          },
+          "doc_refs": [
+            {
+              "doc": "bol",
+              "doc_label": "Bill of Lading",
+              "raw": "CIF ROTTERDAM",
+              "normalized": "CIF",
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.08387,
+                0.00855
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "ci",
+              "doc_label": "Commercial Invoice",
+              "raw": "CIF ROTTERDAM",
+              "normalized": "CIF",
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.08387,
+                0.00855
+              ],
+              "mismatch": false
+            },
+            {
+              "doc": "pl",
+              "doc_label": "Packing List",
+              "raw": "FOB NINGBO",
+              "normalized": "FOB",
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06371,
+                0.00798
+              ],
+              "mismatch": true
+            }
+          ],
+          "risk_note": "Incoterms mismatch shifts freight and insurance liability and creates unbudgeted charges.",
+          "estimated_risk_usd": 350,
+          "recommended_action": "Agree the Incoterms 2020 rule and named place with the buyer, then correct all documents.",
+          "similarity": null
+        }
+      ],
+      "field_matrix": [
+        {
+          "field": "shipper",
+          "label": "Shipper",
+          "severity_base": "HIGH",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "normalized": "NINGBOZHAOFENGAUTOPARTS",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "normalized": "NINGBOZHAOFENGAUTOPARTS",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "NINGBO ZHAOFENG AUTO PARTS CO., LTD.",
+              "normalized": "NINGBOZHAOFENGAUTOPARTS",
+              "bbox": [
+                0.05968,
+                0.11631,
+                0.22984,
+                0.01026
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "consignee",
+          "label": "Consignee",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "normalized": "EUROTECHAUTOMOTIVE",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "normalized": "EUROTECHAUTOMOTIVE",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "EUROTECH AUTOMOTIVE GMBH",
+              "normalized": "EUROTECHAUTOMOTIVE",
+              "bbox": [
+                0.51452,
+                0.11631,
+                0.17258,
+                0.00912
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "bl_number",
+          "label": "B/L Number",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "NBRT-2602-8841",
+              "normalized": "NBRT26028841",
+              "bbox": [
+                0.04758,
+                0.07697,
+                0.08548,
+                0.00798
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "NBRT-2602-8841",
+              "normalized": "NBRT26028841",
+              "bbox": [
+                0.375,
+                0.07697,
+                0.08548,
+                0.00798
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "NBRT-2602-8841",
+              "normalized": "NBRT26028841",
+              "bbox": [
+                0.375,
+                0.07697,
+                0.08548,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "container_no",
+          "label": "Container No.",
+          "severity_base": "CRITICAL",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "TGHU 772104-2",
+              "normalized": "TGHU7721042",
+              "bbox": [
+                0.05806,
+                0.31984,
+                0.08226,
+                0.00798
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "TGHU 772104-2",
+              "normalized": "TGHU7721042",
+              "bbox": [
+                0.35645,
+                0.27423,
+                0.08226,
+                0.00798
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "TGHU 772014-2",
+              "normalized": "TGHU7720142",
+              "bbox": [
+                0.56129,
+                0.07697,
+                0.07903,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship2_autoparts_rotterdam:container_no"
+        },
+        {
+          "field": "port_of_loading",
+          "label": "Port of Loading",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "NINGBO, CN",
+              "normalized": "NINGBO",
+              "bbox": [
+                0.05806,
+                0.27081,
+                0.0621,
+                0.00969
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "NINGBO, CN",
+              "normalized": "NINGBO",
+              "bbox": [
+                0.05806,
+                0.2309,
+                0.0621,
+                0.00969
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "NINGBO, CN",
+              "normalized": "NINGBO",
+              "bbox": [
+                0.05806,
+                0.21608,
+                0.05968,
+                0.00912
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "port_of_discharge",
+          "label": "Port of Discharge",
+          "severity_base": "CRITICAL",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "ROTTERDAM, NL",
+              "normalized": "ROTTERDAM",
+              "bbox": [
+                0.35645,
+                0.27081,
+                0.08306,
+                0.00969
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "ROTTERDAM, NL",
+              "normalized": "ROTTERDAM",
+              "bbox": [
+                0.35645,
+                0.2309,
+                0.08306,
+                0.00969
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "HAMBURG, DE",
+              "normalized": "HAMBURG",
+              "bbox": [
+                0.28387,
+                0.21608,
+                0.07016,
+                0.00912
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship2_autoparts_rotterdam:port_of_discharge"
+        },
+        {
+          "field": "carton_count",
+          "label": "Carton Count",
+          "severity_base": "HIGH",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "240 CARTONS",
+              "normalized": "240",
+              "bbox": [
+                0.05968,
+                0.5114,
+                0.07016,
+                0.00798
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "240",
+              "normalized": "240",
+              "bbox": [
+                0.05968,
+                0.56727,
+                0.02339,
+                0.00798
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "240 CARTONS",
+              "normalized": "240",
+              "bbox": [
+                0.50242,
+                0.42018,
+                0.05081,
+                0.00741
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "gross_weight_kg",
+          "label": "Gross Weight",
+          "severity_base": "HIGH",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "19,860.00 KGS",
+              "normalized": "19860.0",
+              "bbox": [
+                0.35806,
+                0.5114,
+                0.08226,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "19,860.00",
+              "normalized": "19860.0",
+              "bbox": [
+                0.35806,
+                0.56727,
+                0.05645,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "19,860.00 KGS",
+              "normalized": "19860.0",
+              "bbox": [
+                0.69597,
+                0.42018,
+                0.05806,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "net_weight_kg",
+          "label": "Net Weight",
+          "severity_base": "HIGH",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "18,420.00 KGS",
+              "normalized": "18420.0",
+              "bbox": [
+                0.65645,
+                0.5114,
+                0.08226,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "18,420.00",
+              "normalized": "18420.0",
+              "bbox": [
+                0.65645,
+                0.56727,
+                0.05645,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "18,240.00 KGS",
+              "normalized": "18240.0",
+              "bbox": [
+                0.59113,
+                0.42018,
+                0.05806,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship2_autoparts_rotterdam:net_weight_kg"
+        },
+        {
+          "field": "hs_code",
+          "label": "HS Code",
+          "severity_base": "CRITICAL",
+          "status": "match",
+          "values": {
+            "bol": {
+              "raw": "8708.29",
+              "normalized": "870829",
+              "bbox": [
+                0.16935,
+                0.39909,
+                0.03065,
+                0.00684
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "8708.29",
+              "normalized": "870829",
+              "bbox": [
+                0.4629,
+                0.35177,
+                0.03548,
+                0.00684
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "8708.29",
+              "normalized": "870829",
+              "bbox": [
+                0.80081,
+                0.29418,
+                0.03468,
+                0.00741
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": null
+        },
+        {
+          "field": "declared_value_usd",
+          "label": "Declared Value",
+          "severity_base": "CRITICAL",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "USD 84,500.00",
+              "normalized": "84500.0",
+              "bbox": [
+                0.65645,
+                0.57412,
+                0.07903,
+                0.00912
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "USD 94,500.00",
+              "normalized": "94500.0",
+              "bbox": [
+                0.85242,
+                0.52109,
+                0.0879,
+                0.00912
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "USD 84,500.00",
+              "normalized": "84500.0",
+              "bbox": [
+                0.05968,
+                0.45895,
+                0.07581,
+                0.00855
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship2_autoparts_rotterdam:declared_value_usd"
+        },
+        {
+          "field": "incoterms",
+          "label": "Incoterms",
+          "severity_base": "HIGH",
+          "status": "mismatch",
+          "values": {
+            "bol": {
+              "raw": "CIF ROTTERDAM",
+              "normalized": "CIF",
+              "bbox": [
+                0.35806,
+                0.57412,
+                0.08387,
+                0.00855
+              ],
+              "present": true
+            },
+            "ci": {
+              "raw": "CIF ROTTERDAM",
+              "normalized": "CIF",
+              "bbox": [
+                0.65484,
+                0.2309,
+                0.08387,
+                0.00855
+              ],
+              "present": true
+            },
+            "pl": {
+              "raw": "FOB NINGBO",
+              "normalized": "FOB",
+              "bbox": [
+                0.50968,
+                0.21608,
+                0.06371,
+                0.00798
+              ],
+              "present": true
+            }
+          },
+          "discrepancy_id": "ship2_autoparts_rotterdam:incoterms"
+        }
+      ],
+      "generated_at": "2026-12-10T08:08:55+08:00",
+      "engine": {
+        "name": "freightdoc-guard",
+        "mode": "deterministic-local",
+        "version": "0.1.0"
+      }
+    }
+  ]
+}

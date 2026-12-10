@@ -1,0 +1,190 @@
+{
+  "generated_from": "freightdoc-guard/app/engine.py",
+  "engine_version": "0.1.0",
+  "sample": {
+    "product_name": "VOLTEDGE 2000 Portable Power Station",
+    "model": "VE-2000",
+    "manufacturer": "Shenzhen Hanwei Electronics Co., Ltd.",
+    "importer": "EuroTech Automotive GmbH, Industriestrasse 42, 60313 Frankfurt, Germany",
+    "eu_responsible_person": {
+      "name": "",
+      "address": "",
+      "email": ""
+    },
+    "ce_marking": true,
+    "declaration_of_conformity": true,
+    "test_report": {
+      "standard": "EN 62368-1:2020 / EN 62133-2:2017",
+      "issued": "2024-11-12",
+      "valid_until": "2026-08-01"
+    },
+    "batch_codes": [
+      "HW-2608-A"
+    ],
+    "batch_codes_on_docs": [
+      "HW-2608-A",
+      "HW-2608-B"
+    ],
+    "traceability_contact": false,
+    "safety_warnings": {
+      "present": true,
+      "languages": [
+        "EN",
+        "DE",
+        "FR"
+      ],
+      "has_electric_shock_warning": true,
+      "has_battery_transport_warning": false
+    },
+    "documents": [
+      "DoC_VE-2000_signed.pdf",
+      "EN62368-1_2020_test_report.pdf",
+      "label_artwork_v4.pdf",
+      "IFU_EN_DE_FR.pdf"
+    ]
+  },
+  "audit": {
+    "product_name": "VOLTEDGE 2000 Portable Power Station",
+    "model": "VE-2000",
+    "checked_at": "2026-12-10T08:08:55+08:00",
+    "assessment_date": "2026-12-10",
+    "status": "NOT_READY",
+    "score": 16,
+    "summary": {
+      "total": 6,
+      "by_severity": {
+        "CRITICAL": 1,
+        "HIGH": 3,
+        "WARNING": 2
+      },
+      "checks_passed": 3,
+      "checks_total": 8
+    },
+    "findings": [
+      {
+        "id": "GPSR-RP-MISSING",
+        "code": "GPSR-RP-MISSING",
+        "severity": "CRITICAL",
+        "title": "No EU responsible person declared",
+        "detail": "GPSR Art. 16 requires an economic operator established in the EU to act as responsible person before the product is placed on the EU market.",
+        "guidance": "Appoint an EU importer, authorised representative or fulfilment provider and publish their name, postal address and email on the product and listing.",
+        "evidence": {}
+      },
+      {
+        "id": "GPSR-BATCH-MISMATCH",
+        "code": "GPSR-BATCH-MISMATCH",
+        "severity": "HIGH",
+        "title": "Batch codes differ between dossier and documents",
+        "detail": "Dossier batch HW-2608-A vs documents HW-2608-A, HW-2608-B.",
+        "guidance": "Reconcile the lot code across the label, invoice, packing list and technical file before shipment.",
+        "evidence": {
+          "dossier": [
+            "HW-2608-A"
+          ],
+          "documents": [
+            "HW-2608-A",
+            "HW-2608-B"
+          ]
+        }
+      },
+      {
+        "id": "GPSR-TEST-EXPIRED",
+        "code": "GPSR-TEST-EXPIRED",
+        "severity": "HIGH",
+        "title": "Test report has expired",
+        "detail": "Test report expired on 2026-08-01 (today 2026-12-10); it cannot demonstrate current conformity.",
+        "guidance": "Commission retesting against the current standard revision and update the DoC before shipping.",
+        "evidence": {
+          "standard": "EN 62368-1:2020 / EN 62133-2:2017",
+          "valid_until": "2026-08-01"
+        }
+      },
+      {
+        "id": "GPSR-WARNINGS-BATTERY",
+        "code": "GPSR-WARNINGS-BATTERY",
+        "severity": "HIGH",
+        "title": "Battery transport warning missing",
+        "detail": "The dossier lacks a lithium-battery transport/handling warning (UN3480/UN3481 relevant).",
+        "guidance": "Add battery handling, state-of-charge and transport warnings to the manual and packaging.",
+        "evidence": {}
+      },
+      {
+        "id": "GPSR-TRACEABILITY-CONTACT",
+        "code": "GPSR-TRACEABILITY-CONTACT",
+        "severity": "WARNING",
+        "title": "Traceability contact not confirmed",
+        "detail": "A contact route for recall and consumer enquiries is not recorded in the dossier.",
+        "guidance": "Add a monitored EU contact (email/phone) to the label and technical file.",
+        "evidence": {
+          "traceability_contact": false
+        }
+      },
+      {
+        "id": "GPSR-WARNINGS-LANGUAGES",
+        "code": "GPSR-WARNINGS-LANGUAGES",
+        "severity": "WARNING",
+        "title": "Limited language coverage for safety information",
+        "detail": "Warnings are provided in 3 language(s): EN, DE, FR.",
+        "guidance": "Confirm the countries of sale and provide warnings in every required official language; keep EN as the master.",
+        "evidence": {
+          "languages": [
+            "EN",
+            "DE",
+            "FR"
+          ]
+        }
+      }
+    ],
+    "checklist": [
+      {
+        "key": "eu_responsible_person",
+        "label": "EU responsible person",
+        "status": "fail",
+        "note": "Not declared"
+      },
+      {
+        "key": "ce_marking",
+        "label": "CE marking & declaration of conformity",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "test_report",
+        "label": "Test report validity",
+        "status": "fail",
+        "note": "Expired 2026-08-01"
+      },
+      {
+        "key": "batch_traceability",
+        "label": "Batch / lot traceability",
+        "status": "fail",
+        "note": "Codes mismatch"
+      },
+      {
+        "key": "safety_warnings",
+        "label": "Safety warnings & instructions",
+        "status": "warn",
+        "note": "Battery warning missing"
+      },
+      {
+        "key": "language_coverage",
+        "label": "Language coverage",
+        "status": "warn",
+        "note": "3 language(s)"
+      },
+      {
+        "key": "importer",
+        "label": "Importer identification",
+        "status": "pass",
+        "note": ""
+      },
+      {
+        "key": "evidence_pack",
+        "label": "Evidence pack completeness",
+        "status": "pass",
+        "note": ""
+      }
+    ],
+    "disclaimer": "Pre-check only; not legal advice. GPSR obligations depend on product category and markets of sale."
+  }
+}

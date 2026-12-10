@@ -14,6 +14,7 @@ Primary topics: Personal Agent OS, AI Agent Workflow, Plain Text PKM, Git-based 
 - X: https://x.com/2thetalab
 - GitHub: https://github.com/lyizhou
 - Studio: https://2thetalab.com/studio/
+- FreightDoc Guard demo: https://2thetalab.com/freightdoc/
 
 ## Personal Agent OS — Five-Layer Architecture
 
@@ -53,6 +54,11 @@ Architecture map: https://2thetalab.com/#architecture
   https://github.com/lyizhou/blog
 
 Writing index: https://2thetalab.com/#writing
+
+## Live Demos
+
+- FreightDoc Guard — zero-server 3-way Bill of Lading × Commercial Invoice × Packing List cross-check with exact source boxes, a 12-field reconciliation matrix, HTML/JSON audit export, and an EU GPSR dossier pre-check.
+  https://2thetalab.com/freightdoc/
 
 ## Shipped Tools and Artifacts (6)
 

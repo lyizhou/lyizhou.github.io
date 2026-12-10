@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreightDoc Guard — 3-way freight document audit with pixel-level proof</title>
+  <meta name="description" content="Run a zero-server 3-way Bill of Lading, Commercial Invoice and Packing List cross-check with exact pixel boxes, a 12-field matrix and an EU GPSR pre-check.">
+  <link rel="canonical" href="https://2thetalab.com/freightdoc/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#111416">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="2ThetaLab">
+  <meta property="og:title" content="FreightDoc Guard — 3-way freight document audit">
+  <meta property="og:description" content="Cross-check BOL × Commercial Invoice × Packing List in your browser. Exact bboxes, 12 customs-critical fields, EU GPSR pre-check. No server, no account.">
+  <meta property="og:url" content="https://2thetalab.com/freightdoc/">
+  <meta property="og:image" content="https://2thetalab.com/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FreightDoc Guard — 3-way freight document audit">
+  <meta name="twitter:description" content="A browser-only BOL × Invoice × Packing List cross-check with pixel-level evidence and an EU GPSR dossier pre-check.">
+  <meta name="twitter:image" content="https://2thetalab.com/og-card.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FreightDoc Guard",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "url": "https://2thetalab.com/freightdoc/",
+    "description": "Zero-server 3-way Bill of Lading, Commercial Invoice and Packing List cross-check with pixel-level bounding boxes and an EU GPSR dossier pre-check.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "publisher": {"@type": "Organization", "name": "2ThetaLab", "url": "https://2thetalab.com/"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#workbench">Skip to the live audit</a>
+
+  <header class="site-head">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">F</span>
+      <span class="brand-type">FREIGHT<span class="brand-slash">/</span>DOC <em>GUARD</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#workbench">Live audit</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#gpsr">GPSR</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="back-link" href="https://2thetalab.com/">← 2ThetaLab</a>
+    <a class="btn btn-small btn-outline head-cta" href="mailto:yiouliu2333@gmail.com?subject=FreightDoc%20Guard%20-%2015%20minute%20demo">Book a 15-min demo</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> 3-WAY DOCUMENT CONTROL FOR FREIGHT FORWARDERS</p>
+        <h1>
+          Catch <span class="mark">$2,500</span> customs-hold errors across
+          <span class="doc-name">BOL</span> <span class="times">×</span> <span class="doc-name">Invoice</span> <span class="times">×</span> <span class="doc-name">Packing&nbsp;List</span>
+          in <span class="nowrap">10 seconds.</span> <span class="hero-tail">With pixel-level proof.</span>
+        </h1>
+        <p class="lede">
+          The three documents rarely agree. FreightDoc Guard reconciles 12 customs-critical
+          fields across the BOL, commercial invoice and packing list, then boxes the exact
+          line on the original scan — before your broker files the entry or the terminal
+          releases the container.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workbench">Run the live audit <span class="btn-arrow">↘</span></a>
+          <a class="text-link" href="mailto:yiouliu2333@gmail.com?subject=Free%205-shipment%20accuracy%20test">Send 5 shipments for a free test <span>→</span></a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>12</dt><dd>fields × 3 documents</dd></div>
+          <div><dt>10s</dt><dd>to a verified first answer</dd></div>
+          <div><dt>36</dt><dd>grounded boxes per bundle</dd></div>
+        </dl>
+        <p class="hero-note">No signup. No upload required. Fictional sample data runs 100% in this browser — zero server calls.</p>
+      </div>
+
+      <aside class="proof-card" aria-label="Sample audit preview">
+        <div class="proof-head">
+          <span class="proof-label">LIVE READOUT</span>
+          <div class="proof-tabs"><span class="on">BOL</span><span>CI</span><span>PL</span></div>
+          <span class="proof-bundle">SHP-01</span>
+        </div>
+        <div class="proof-viewport">
+          <div class="proof-sheet" id="heroSheet">
+            <img id="heroImage" alt="Bill of lading sample with detected field boxes" src="samples/ship1_electronics_la_bol.png">
+            <div class="proof-boxes" id="heroBoxes"></div>
+          </div>
+        </div>
+        <div class="proof-foot">
+          <div class="proof-verdict">
+            <span class="verdict-word" id="heroVerdict">HOLD</span>
+            <span class="verdict-sub" id="heroVerdictSub">2 critical · 2 high · 1 warning</span>
+          </div>
+          <div class="proof-exposure">
+            <span class="micro">EST. EXPOSURE</span>
+            <strong id="heroExposure">$5,825</strong>
+          </div>
+        </div>
+        <p class="proof-caption" id="heroCaption">BOL detail · 4 of 5 flags visible here. Open the workbench to inspect all three documents.</p>
+      </aside>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>HS 8507.60 <b>≠</b> 8507.80</span><i>/</i>
+        <span>120 <b>≠</b> 118 cartons</span><i>/</i>
+        <span>2,480 <b>≠</b> 2,840 kg</span><i>/</i>
+        <span>CSNU 482913-7 <b>≠</b> 482913-1</span><i>/</i>
+        <span>ROTTERDAM <b>≠</b> HAMBURG</span><i>/</i>
+        <span>USD 84,500 <b>≠</b> 94,500</span><i>/</i>
+        <span>deterministic · field-grounded · offline</span>
+      </div>
+    </div>
+
+    <section class="section workbench-section" id="workbench">
+      <div class="section-head">
+        <div class="section-index">01 <span>/</span> LIVE WORKBENCH</div>
+        <div class="section-head-grid">
+          <h2>Two dirty shipments.<br>One deterministic engine.</h2>
+          <p>
+            Switch bundles, run the three-way audit and follow the evidence. Every red or amber
+            box is anchored to the printed value on the scan — not an approximate highlight.
+          </p>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="workbench-toolbar">
+          <div class="bundle-switch" id="bundleSwitch" role="tablist" aria-label="Sample shipment bundles">
+            <span class="skeleton-tab">Loading bundles…</span>
+          </div>
+          <div class="workbench-actions">
+            <label class="btn btn-small btn-ghost upload-btn" for="uploadInput" title="Upload a bundle JSON, PDFs or images">
+              <span class="upload-icon">↑</span> Upload documents
+              <input id="uploadInput" type="file" accept=".json,.pdf,image/*" multiple hidden>
+            </label>
+            <button class="btn btn-primary btn-run" id="runAudit" type="button">
+              <span class="run-icon"></span> Run 3-Way Audit
+            </button>
+          </div>
+        </div>
+        <div class="workbench-status" id="statusLine" role="status" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="statusText">Ready. Select a bundle and run the audit.</span>
+          <span class="status-meta" id="statusMeta"></span>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="viewer-card" id="dropZone">
+            <div class="viewer-head">
+              <div class="doc-tabs" id="docTabs" role="tablist" aria-label="Documents"></div>
+              <div class="viewer-tools">
+                <label class="toggle"><input type="checkbox" id="showAll" checked> <span>All boxes</span></label>
+                <div class="zoom-group" role="group" aria-label="Zoom">
+                  <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+                  <button type="button" id="zoomReset" aria-label="Reset zoom">1:1</button>
+                  <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="viewer-viewport" id="viewerViewport">
+              <div class="viewer-empty" id="viewerEmpty">
+                <span class="micro">NO AUDIT YET</span>
+                <p>Run the audit to load the document set.</p>
+              </div>
+              <div class="scan-overlay" id="scanOverlay" hidden><div class="scan-line"></div><span class="scan-label">READING FIELDS</span></div>
+            </div>
+            <div class="viewer-foot">
+              <span id="docMeta">—</span>
+              <span class="viewer-hint">Click a finding to zoom to its field. Boxes stay registered to the scan.</span>
+            </div>
+          </div>
+
+          <div class="findings-panel">
+            <div class="audit-summary" id="auditSummary" aria-live="polite">
+              <div class="summary-empty">Summary appears after the audit.</div>
+            </div>
+            <div class="filter-row" id="filters" role="group" aria-label="Filter findings"></div>
+            <div class="finding-list" id="findings">
+              <div class="finding-empty">Run the audit to see field-level findings.</div>
+            </div>
+            <div class="export-row" id="exportRow" hidden>
+              <span class="micro">EXPORT WITH EVIDENCE</span>
+              <div>
+                <button class="btn btn-small btn-outline" type="button" id="exportHtml">Audit report (HTML)</button>
+                <button class="btn btn-small btn-outline" type="button" id="exportJson">Audit JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-card">
+          <div class="matrix-head">
+            <div>
+              <span class="micro">SIDE-BY-SIDE RECONCILIATION</span>
+              <h3>Field matrix</h3>
+            </div>
+            <p>Click a row to lock the viewer to its first mismatch. Normalization handles commas, units, country codes and legal suffixes.</p>
+          </div>
+          <div class="matrix-scroll" id="matrix">
+            <div class="matrix-empty">The 12-field matrix is generated by the audit.</div>
+          </div>
+        </div>
+        <p class="workbench-footnote">
+          Built-in bundles ship with audit output pre-generated by the deterministic Python engine. GPSR rules run
+          in this tab. Customer documents are never sent anywhere by this static demo.
+        </p>
+      </div>
+    </section>
+
+    <section class="section coverage-section" id="coverage">
+      <div class="section-head">
+        <div class="section-index">02 <span>/</span> COVERAGE</div>
+        <div class="section-head-grid">
+          <h2>What the broker actually has to reconcile.</h2>
+          <p>
+            Twelve fields account for most customs holds, demurrage events and amendment fees on
+            small and mid-size ocean shipments. Every field is compared across all three documents.
+          </p>
+        </div>
+      </div>
+
+      <div class="coverage-grid" id="coverageGrid"></div>
+
+      <div class="mechanism">
+        <div class="mechanism-copy">
+          <span class="micro">WHY PIXEL-LEVEL GROUNDING</span>
+          <h3>Proof beats a score.</h3>
+          <p>
+            Generic “AI document checkers” return an answer without evidence. FreightDoc Guard stores
+            the normalized box of every extracted value, so a discrepancy is always traceable to a
+            visible line on the original document — even after the file leaves the browser.
+          </p>
+          <ul class="check-list">
+            <li>Deterministic normalization: commas, kg/lb labels, country suffixes, legal entity suffixes.</li>
+            <li>Exact field coordinates: <code>[x, y, w, h]</code> normalized to the page, no hallucinated highlights.</li>
+            <li>Severity mapped to operational risk: customs hold, demurrage/fee, or formatting typo.</li>
+            <li>Runs locally. No customer documents leave the machine in the default demo.</li>
+          </ul>
+        </div>
+        <div class="mechanism-proof">
+          <div class="proof-snippet">
+            <div class="snippet-head"><span>finding.json</span><span class="snippet-badge">CRITICAL</span></div>
+            <pre><code>{
+  "field": "hs_code",
+  "values": {
+    "bol": "8507.60",
+    "ci":  "8507.80",
+    "pl":  "8507.60"
+  },
+  "bbox_bol": [0.4812, 0.3709, 0.0573, 0.0102],
+  "bbox_ci":  [0.4653, 0.3254, 0.0573, 0.0125],
+  "severity": "CRITICAL",
+  "exposure_usd": 2500
+}</code></pre>
+          </div>
+          <div class="mechanism-stats">
+            <div><strong>0</strong><span>external calls in the audit path</span></div>
+            <div><strong>12</strong><span>normalization rules, not vibes</span></div>
+            <div><strong>100%</strong><span>of findings point to a source line</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article>
+          <span class="step-no">01</span>
+          <h3>Drop the set</h3>
+          <p>Load a built-in bundle, a JSON field set, text PDFs or document images. Controls stay in your hands.</p>
+        </article>
+        <article>
+          <span class="step-no">02</span>
+          <h3>Reconcile 12 fields</h3>
+          <p>Names, container, ports, counts, weights, HS code, value and Incoterms are normalized and compared across all three.</p>
+        </article>
+        <article>
+          <span class="step-no">03</span>
+          <h3>Fix with proof</h3>
+          <p>Click a card, zoom to the field, correct the source document and export an evidence report for the broker or carrier.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gpsr-section" id="gpsr">
+      <div class="section-head">
+        <div class="section-index">03 <span>/</span> EU GPSR PRE-CHECK</div>
+        <div class="section-head-grid">
+          <h2>Before the container,<br>the compliance dossier.</h2>
+          <p>
+            The same discipline for EU market entry: check the responsible person, CE evidence, report
+            validity, batch traceability and safety warnings before a listing goes live or a shipment lands.
+          </p>
+        </div>
+      </div>
+
+      <div class="gpsr-grid">
+        <form class="gpsr-form" id="gpsrForm" novalidate>
+          <div class="form-head">
+            <div>
+              <span class="micro">DOSSIER INPUT</span>
+              <h3>VOLTEDGE 2000 · sample file</h3>
+            </div>
+            <button type="button" class="btn btn-small btn-ghost" id="gpsrSample">Load sample gaps</button>
+          </div>
+
+          <div class="form-row two">
+            <label>Product name<input id="gpsrProduct" name="product_name" autocomplete="off"></label>
+            <label>Model<input id="gpsrModel" name="model" autocomplete="off"></label>
+          </div>
+          <div class="form-row two">
+            <label>Manufacturer<input id="gpsrManufacturer" autocomplete="off"></label>
+            <label>EU importer<input id="gpsrImporter" autocomplete="off"></label>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>EU responsible person <span>GPSR Art. 16</span></legend>
+            <div class="form-row">
+              <label>Legal name<input id="gpsrRpName" placeholder="Required for the EU market" autocomplete="off"></label>
+            </div>
+            <div class="form-row two">
+              <label>Postal address<input id="gpsrRpAddress" autocomplete="off"></label>
+              <label>Email<input id="gpsrRpEmail" type="email" autocomplete="off"></label>
+            </div>
+          </fieldset>
+
+          <div class="form-row two">
+            <label>Test standard<input id="gpsrStandard" autocomplete="off"></label>
+            <label>Report issued<input id="gpsrIssued" type="date"></label>
+          </div>
+          <div class="form-row two">
+            <label>Report valid until<input id="gpsrValid" type="date"></label>
+            <label>Batch / lot codes<input id="gpsrBatch" placeholder="Comma separated" autocomplete="off"></label>
+          </div>
+          <div class="form-row">
+            <label>Batch codes appearing on documents<input id="gpsrBatchDocs" placeholder="Comma separated" autocomplete="off"></label>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>Evidence &amp; warnings</legend>
+            <div class="check-grid">
+              <label class="check"><input type="checkbox" id="gpsrCe"> CE marking evidenced</label>
+              <label class="check"><input type="checkbox" id="gpsrDoc"> Declaration of conformity</label>
+              <label class="check"><input type="checkbox" id="gpsrWarnings"> Safety warnings present</label>
+              <label class="check"><input type="checkbox" id="gpsrShock"> Electric-shock warning</label>
+              <label class="check"><input type="checkbox" id="gpsrBattery"> Battery transport warning</label>
+              <label class="check"><input type="checkbox" id="gpsrTrace"> Traceability contact</label>
+            </div>
+            <div class="lang-grid" id="langGrid">
+              <label class="check"><input type="checkbox" name="gpsrLang" value="EN"> EN</label>
+              <label class="check"><input type="checkbox" name="gpsrLang" value="DE"> DE</label>
+              <label class="check"><input type="checkbox" name="gpsrLang" value="FR"> FR</label>
+              <label class="check"><input type="checkbox" name="gpsrLang" value="NL"> NL</label>
+              <label class="check"><input type="checkbox" name="gpsrLang" value="ES"> ES</label>
+              <label class="check"><input type="checkbox" name="gpsrLang" value="IT"> IT</label>
+              <label class="check"><input type="checkbox" name="gpsrLang" value="PL"> PL</label>
+              <label class="check"><input type="checkbox" name="gpsrLang" value="PT"> PT</label>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <label>Evidence documents (one per line)<textarea id="gpsrDocuments" rows="3"></textarea></label>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" id="gpsrRun">Run GPSR pre-check</button>
+          <p class="form-note">Pre-check only, not legal advice. Checks GPSR Art. 9, 11, 16 and evidence readiness. All rules run in this browser.</p>
+        </form>
+
+        <div class="gpsr-results" id="gpsrResults" aria-live="polite">
+          <div class="results-empty">
+            <span class="micro">READINESS REPORT</span>
+            <p>Load the sample dossier to see the pre-check output.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="pricing">
+      <div class="section-head">
+        <div class="section-index">04 <span>/</span> PRICING</div>
+        <div class="section-head-grid">
+          <h2>Priced per workspace.<br>Not per seat, not per panic.</h2>
+          <p>
+            A bundle is one BOL, one commercial invoice and one packing list. Start with a free
+            five-shipment accuracy test before you pay anything.
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-top">
+            <span class="plan-label">STARTER</span>
+            <h3>$199<span>/mo</span></h3>
+            <p>For the forwarder who still checks the set by hand.</p>
+          </div>
+          <ul>
+            <li>500 bundles / month</li>
+            <li>12-field 3-way audit</li>
+            <li>Pixel-level document viewer</li>
+            <li>HTML &amp; JSON audit reports</li>
+            <li>1 workspace, unlimited seats</li>
+            <li>Email support, 1 business day</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="mailto:yiouliu2333@gmail.com?subject=Starter%20-%20free%20accuracy%20test">Start with 5 free shipments</a>
+        </article>
+
+        <article class="price-card price-featured">
+          <div class="price-flag">MOST CHOSEN</div>
+          <div class="price-top">
+            <span class="plan-label">BROKERAGE TEAM</span>
+            <h3>$499<span>/mo</span></h3>
+            <p>For teams running multiple lanes and entry types.</p>
+          </div>
+          <ul>
+            <li>2,500 bundles / month</li>
+            <li>Everything in Starter</li>
+            <li>ERP / TMS webhook integration</li>
+            <li>Custom severity &amp; tolerance rules</li>
+            <li>EU GPSR dossier pre-check</li>
+            <li>Priority support, 4-hour response</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="mailto:yiouliu2333@gmail.com?subject=Brokerage%20Team%20-%20demo">Book a brokerage demo</a>
+        </article>
+
+        <article class="price-card">
+          <div class="price-top">
+            <span class="plan-label">ENTERPRISE</span>
+            <h3>Custom</h3>
+            <p>For 3PLs, customs brokers and networks with controls.</p>
+          </div>
+          <ul>
+            <li>Unlimited bundles</li>
+            <li>On-prem or private cloud</li>
+            <li>SSO, SCIM and audit logs</li>
+            <li>Custom document templates &amp; fields</li>
+            <li>Accuracy SLA and onboarding</li>
+            <li>Named support engineer</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="mailto:yiouliu2333@gmail.com?subject=Enterprise%20-%20requirements">Talk to us about requirements</a>
+        </article>
+      </div>
+      <p class="pricing-note">
+        Billed monthly per workspace. Overage $0.25 per bundle. Cancel anytime. Prices exclude VAT.
+        The demo on this page is free and does not require an account.
+      </p>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="method-grid">
+        <div>
+          <div class="section-index">05 <span>/</span> OPERATING PRINCIPLES</div>
+          <h2>Built for the person<br>who signs the entry.</h2>
+        </div>
+        <div class="method-list">
+          <article><span>01</span><div><h3>Deterministic by default</h3><p>No model decides whether two values match. Rules are explicit, testable and reproducible — the audit is the same every time.</p></div></article>
+          <article><span>02</span><div><h3>Evidence, not confidence theatre</h3><p>Every finding carries the source value, the normalized comparison and the box on the page. A reviewer can verify in seconds.</p></div></article>
+          <article><span>03</span><div><h3>Local-first, agency-safe</h3><p>The demo runs entirely in this tab. Customer documents are not sent anywhere.</p></div></article>
+          <article><span>04</span><div><h3>Designed for the 10-second scan</h3><p>Severity maps to what happens next: customs hold, demurrage or fee risk, or a typo that needs correction before filing.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-copy">
+        <span class="micro">FREE ACCURACY TEST</span>
+        <h2>Send us 5 redacted shipments.<br>We return the field-level report in 24 hours.</h2>
+        <p>No call required. We audit the set, show every discrepancy and tell you which one would have held the entry.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="mailto:yiouliu2333@gmail.com?subject=Free%205-shipment%20accuracy%20test&body=We%20would%20like%20a%20free%20accuracy%20test.%20Five%20redacted%20shipments%20attached.%20Preferred%20lane%3A%20">Request the accuracy test <span class="btn-arrow">↘</span></a>
+        <a class="text-link" href="mailto:yiouliu2333@gmail.com?subject=FreightDoc%20Guard%20-%2015%20minute%20demo">Or book a 15-min walkthrough <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-brand">
+      <a class="brand" href="https://2thetalab.com/">
+        <span class="brand-mark">F</span>
+        <span class="brand-type">FREIGHT<span class="brand-slash">/</span>DOC <em>GUARD</em></span>
+      </a>
+      <p>3-way freight document control with pixel-level proof.<br>Built for small and mid-size forwarders and customs brokers.</p>
+      <p class="foot-back"><a href="https://2thetalab.com/">← Back to 2ThetaLab</a></p>
+    </div>
+    <div class="foot-links">
+      <div><span class="micro">PRODUCT</span><a href="#workbench">Live audit</a><a href="#coverage">Coverage</a><a href="#gpsr">GPSR pre-check</a><a href="#pricing">Pricing</a></div>
+      <div><span class="micro">CONTACT</span><a href="mailto:yiouliu2333@gmail.com">yiouliu2333@gmail.com</a><a href="https://2thetalab.com/">2thetalab.com</a></div>
+      <div><span class="micro">FINE PRINT</span><span>Sample documents are synthetic. Estimates are illustrative, not legal or customs advice.</span><span>© 2026 FreightDoc Guard · 2ThetaLab.</span></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <strong id="toastTitle"></strong>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
